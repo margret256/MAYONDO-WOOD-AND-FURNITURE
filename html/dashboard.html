@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MWF | The Modern Craftsman Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#77574d",
+                    "secondary-fixed": "#ffdbce",
+                    "error-container": "#ffdad6",
+                    "surface-dim": "#dbdad7",
+                    "primary-container": "#5d4037",
+                    "on-background": "#1b1c1a",
+                    "tertiary-fixed": "#d4e5ef",
+                    "inverse-on-surface": "#f2f0ed",
+                    "inverse-primary": "#e7bdb1",
+                    "on-primary-container": "#d4ada1",
+                    "primary-fixed": "#ffdbd0",
+                    "on-tertiary-fixed-variant": "#394951",
+                    "secondary": "#75584d",
+                    "tertiary-fixed-dim": "#b8c9d3",
+                    "secondary-container": "#fed7ca",
+                    "on-primary-fixed": "#2c160e",
+                    "on-secondary-fixed-variant": "#5b4137",
+                    "on-error": "#ffffff",
+                    "inverse-surface": "#30312f",
+                    "outline-variant": "#d4c3be",
+                    "on-surface": "#1b1c1a",
+                    "on-error-container": "#93000a",
+                    "error": "#ba1a1a",
+                    "tertiary": "#23333a",
+                    "on-secondary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed": "#2b160f",
+                    "on-tertiary-fixed": "#0d1e25",
+                    "surface-variant": "#e4e2df",
+                    "primary": "#442a22",
+                    "on-secondary-container": "#795c51",
+                    "surface-container-high": "#eae8e5",
+                    "surface-container-highest": "#e4e2df",
+                    "outline": "#827470",
+                    "on-surface-variant": "#504441",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed-dim": "#e4be_b2",
+                    "surface-container-low": "#f5f3f0",
+                    "tertiary-container": "#394951",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#fbf9f6",
+                    "surface-container": "#efeeeb",
+                    "on-primary-fixed-variant": "#5d4037",
+                    "primary-fixed-dim": "#e7bdb1",
+                    "background": "#fbf9f6",
+                    "surface": "#fbf9f6",
+                    "on-tertiary-container": "#a7b8c1"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-headline { font-family: 'Manrope', sans-serif; }
+        
+        /* Glassmorphism utility */
+        .glass-header {
+            background-color: rgba(251, 249, 246, 0.8);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- SideNavBar (Authority Source: JSON) -->
+<aside class="h-screen w-72 fixed left-0 top-0 bg-[#f5f3f0] dark:bg-[#1b1c1a] flex flex-col py-8 pr-4 z-50">
+<div class="px-8 mb-10 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary" style="font-variation-settings: 'FILL' 1;">texture</span>
+</div>
+<div>
+<h1 class="font-manrope text-lg font-black text-[#442a22] dark:text-[#ffffff] leading-tight">Mayondo Wood</h1>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">The Modern Craftsman</p>
+</div>
+</div>
+<nav class="flex-1 space-y-2">
+<!-- Active: Dashboard -->
+<a class="flex items-center gap-4 px-8 py-4 bg-[#ffffff] dark:bg-[#23333a] text-[#442a22] dark:text-[#fed7ca] font-bold rounded-l-none rounded-r-full shadow-sm hover:translate-x-1 transition-transform duration-300" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-manrope text-base tracking-wide">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-8 py-4 text-[#504441] dark:text-[#dbdad7] opacity-70 hover:opacity-100 hover:translate-x-1 transition-transform duration-300" href="inventorylist.html">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-manrope text-base tracking-wide">Inventory</span>
+</a>
+<a class="flex items-center gap-4 px-8 py-4 text-[#504441] dark:text-[#dbdad7] opacity-70 hover:opacity-100 hover:translate-x-1 transition-transform duration-300" href="sales.html">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-manrope text-base tracking-wide">Sales</span>
+</a>
+<a class="flex items-center gap-4 px-8 py-4 text-[#504441] dark:text-[#dbdad7] opacity-70 hover:opacity-100 hover:translate-x-1 transition-transform duration-300" href="reportsandanalystics.html">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-manrope text-base tracking-wide">Reports</span>
+</a>
+</nav>
+<div class="px-6 mt-6">
+<a class="w-full py-4 bg-primary text-on-primary font-bold rounded-xl flex items-center justify-center gap-2 active:scale-95 duration-150 shadow-lg shadow-primary/20 text-center" href="orderform.html">
+<span class="material-symbols-outlined">add_circle</span>
+                New Entry
+            </a>
+</div>
+<div class="mt-auto px-8 pt-6 space-y-4">
+<a id="help-link" class="flex items-center gap-4 text-on-surface-variant text-sm hover:translate-x-1 transition-transform duration-300" href="#">
+<span class="material-symbols-outlined text-lg">help</span>
+<span>Help</span>
+</a>
+<a id="logout-link" class="flex items-center gap-4 text-on-surface-variant text-sm hover:translate-x-1 transition-transform duration-300" href="#">
+<span class="material-symbols-outlined text-lg">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-72 min-h-screen">
+<!-- TopAppBar (Authority Source: JSON) -->
+<header class="w-full h-16 sticky top-0 z-40 bg-[#fbf9f6]/80 dark:bg-[#1b1c1a]/80 backdrop-blur-md flex items-center justify-between px-8 shadow-sm shadow-[#442a22]/5">
+<div class="flex items-center gap-4 bg-surface-container-low px-4 py-2 rounded-full w-96">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+<input id="dashboard-search" class="bg-transparent border-none focus:ring-0 text-sm w-full font-body text-on-surface" placeholder="Search timber logs, orders, or clients..." type="text"/>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4">
+<a href="notificationandactivity.html" class="text-on-surface-variant hover:bg-[#f5f3f0] p-2 rounded-full transition-colors duration-200 inline-flex">
+<span class="material-symbols-outlined">notifications</span>
+</a>
+<a href="systemsettings.html" class="text-on-surface-variant hover:bg-[#f5f3f0] p-2 rounded-full transition-colors duration-200 inline-flex">
+<span class="material-symbols-outlined">settings</span>
+</a>
+</div>
+<div id="profile-panel" class="flex items-center gap-3 pl-6 border-l border-outline-variant/30 cursor-pointer">
+<div class="text-right">
+<p id="profile-name" class="text-xs font-bold text-on-surface">Artisan Admin</p>
+<p id="profile-title" class="text-[10px] text-on-surface-variant">Master Craftsman</p>
+</div>
+<img id="profile-picture" alt="User Profile" class="w-10 h-10 rounded-full object-cover border-2 border-surface-container-highest" data-alt="portrait of a mature professional craftsman with a short beard in a workshop setting with warm lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLDDyhcy40xitspMIk7CTpdo95s24yJ0qhmS-sI1wbrousUG8VpSm8IXesbcz4V_b42unBK27j3ZduNK1SIXyEER_h4qXd4m0WIA8fGJKj_jczQUjezpQfbpSRwKD4JvSVQUnm2MP9gaJyWvVf7s9K-IlsvBUiLzTZU0vDgA0PRw6slyPIC2dc1UZzZRStTH3QqFAIA6LLfkq_RFtIw9SpRnW0073xP4iZWmwV5AaD_U6yulPdlyxR9-Up-DOQ8cx9SLDNirVGwr8"/>
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="p-8 space-y-8 max-w-7xl mx-auto">
+<!-- Welcome Header -->
+<section class="flex justify-between items-end">
+<div>
+<h2 class="text-4xl font-extrabold text-primary tracking-tight font-headline">Workshop Overview</h2>
+<p class="text-on-surface-variant font-body mt-1">Real-time status of Mayondo's timber inventory and logistics.</p>
+</div>
+<div class="flex gap-3">
+<button id="download-report-btn" class="px-5 py-2.5 rounded-full bg-surface-container-highest text-on-surface font-semibold text-sm hover:bg-surface-variant transition-colors">
+                        Download Report
+                    </button>
+<button id="manage-shifts-btn" class="px-5 py-2.5 rounded-full bg-tertiary text-on-tertiary font-semibold text-sm hover:opacity-90 transition-opacity">
+                        Manage Shifts
+                    </button>
+</div>
+</section>
+<!-- Metrics Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Stock Levels (Priority Metric) -->
+<div class="md:col-span-2 bg-primary-container bg-gradient-to-br from-primary to-primary-container p-8 rounded-xl relative overflow-hidden group">
+<div class="relative z-10 flex flex-col h-full justify-between">
+<div>
+<span class="text-secondary-fixed/70 text-xs font-bold uppercase tracking-widest">Active Inventory</span>
+<h3 class="text-on-primary text-5xl font-extrabold font-headline mt-2">1,284 <span class="text-xl font-medium opacity-60">m³</span></h3>
+</div>
+<div class="mt-8 flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-[#fed7ca]"></span>
+<span class="text-on-primary-container text-sm">Walnut (45%)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-[#e7bdb1]"></span>
+<span class="text-on-primary-container text-sm">Oak (30%)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-[#d4e5ef]"></span>
+<span class="text-on-primary-container text-sm">Teak (25%)</span>
+</div>
+</div>
+</div>
+<!-- Aesthetic texture -->
+<div class="absolute -right-10 -bottom-10 opacity-10 group-hover:scale-110 transition-transform duration-700">
+<span class="material-symbols-outlined text-[240px]" style="font-variation-settings: 'FILL' 1;">forest</span>
+</div>
+</div>
+<!-- Total Sales -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm shadow-primary/5 flex flex-col justify-between border-b-4 border-secondary-container">
+<div>
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 rounded-xl bg-secondary-container/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">payments</span>
+</div>
+<span class="text-emerald-600 text-sm font-bold bg-emerald-50 px-2 py-1 rounded-lg">+12.5%</span>
+</div>
+<p class="text-on-surface-variant font-medium mt-6">Monthly Revenue</p>
+<h3 class="text-3xl font-black text-on-surface mt-1">$142,850</h3>
+</div>
+<div class="mt-6 flex items-center gap-2 text-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span>Higher than last month's artisan average</span>
+</div>
+</div>
+</div>
+<!-- Asymmetric Secondary Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+<!-- Recent Transactions (The "Timber Log") -->
+<section class="lg:col-span-3 bg-surface-container-lowest rounded-xl overflow-hidden">
+<div class="p-6 flex justify-between items-center border-b border-surface-variant/30">
+<h3 class="font-headline font-bold text-xl text-on-surface">Recent Transactions</h3>
+<button class="text-primary text-sm font-bold hover:underline">View All Logs</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="px-6 py-4 text-[10px] font-bold text-on-tertiary-container uppercase tracking-widest">Order ID</th>
+<th class="px-6 py-4 text-[10px] font-bold text-on-tertiary-container uppercase tracking-widest">Client / Source</th>
+<th class="px-6 py-4 text-[10px] font-bold text-on-tertiary-container uppercase tracking-widest">Timber Type</th>
+<th class="px-6 py-4 text-[10px] font-bold text-on-tertiary-container uppercase tracking-widest">Amount</th>
+<th class="px-6 py-4 text-[10px] font-bold text-on-tertiary-container uppercase tracking-widest text-right">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-variant/20">
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="px-6 py-5 font-mono text-xs text-on-surface-variant">#MW-8921</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center text-[10px] font-black">HA</div>
+<span class="text-sm font-semibold">Highland Architects</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold">
+                                            Premium Oak
+                                        </span>
+</td>
+<td class="px-6 py-5 text-sm font-medium">$4,200</td>
+<td class="px-6 py-5 text-right">
+<span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded">DELIVERED</span>
+</td>
+</tr>
+<tr class="bg-surface-container-low/30 hover:bg-surface-container-low transition-colors duration-150">
+<td class="px-6 py-5 font-mono text-xs text-on-surface-variant">#MW-8918</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center text-[10px] font-black">WS</div>
+<span class="text-sm font-semibold">WoodShed Co.</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold">
+                                            Dark Walnut
+                                        </span>
+</td>
+<td class="px-6 py-5 text-sm font-medium">$12,800</td>
+<td class="px-6 py-5 text-right">
+<span class="text-[10px] font-bold text-amber-600 bg-amber-50 px-2 py-1 rounded">PENDING</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="px-6 py-5 font-mono text-xs text-on-surface-variant">#MW-8915</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed-dim text-on-tertiary-fixed-variant flex items-center justify-center text-[10px] font-black">LC</div>
+<span class="text-sm font-semibold">Legacy Cabinetry</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold">
+                                            Natural Teak
+                                        </span>
+</td>
+<td class="px-6 py-5 text-sm font-medium">$7,450</td>
+<td class="px-6 py-5 text-right">
+<span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded">DELIVERED</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Sales Trends Visualizer (The "Blueprint") -->
+<section class="lg:col-span-2 space-y-6">
+<div class="bg-surface-container-low p-6 rounded-xl">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline font-bold text-lg text-on-surface">Sales Trend</h3>
+<select class="bg-transparent border-none text-xs font-bold text-primary focus:ring-0 cursor-pointer">
+<option>Last 6 Months</option>
+<option>Last Year</option>
+</select>
+</div>
+<!-- Simplified Visual Chart using Tonal Blocks -->
+<div class="h-48 flex items-end justify-between gap-2 px-2">
+<div class="w-full bg-primary/20 rounded-t h-[40%] hover:bg-primary/40 transition-colors"></div>
+<div class="w-full bg-primary/30 rounded-t h-[65%] hover:bg-primary/50 transition-colors"></div>
+<div class="w-full bg-primary/25 rounded-t h-[50%] hover:bg-primary/45 transition-colors"></div>
+<div class="w-full bg-primary/40 rounded-t h-[80%] hover:bg-primary/60 transition-colors"></div>
+<div class="w-full bg-primary/50 rounded-t h-[70%] hover:bg-primary/70 transition-colors"></div>
+<div class="w-full bg-primary rounded-t h-[95%] shadow-lg shadow-primary/20"></div>
+</div>
+<div class="flex justify-between mt-4 px-2 text-[10px] font-bold text-on-tertiary-container uppercase">
+<span>Jan</span>
+<span>Feb</span>
+<span>Mar</span>
+<span>Apr</span>
+<span>May</span>
+<span>Jun</span>
+</div>
+</div>
+<!-- Recent Orders Status Cards -->
+<div class="bg-tertiary text-on-tertiary p-6 rounded-xl relative overflow-hidden">
+<h4 class="font-bold text-sm mb-4">Workshop Efficiency</h4>
+<div class="flex justify-between items-center">
+<div>
+<p class="text-3xl font-black">94.2%</p>
+<p class="text-xs opacity-60 mt-1">Processing Speed Index</p>
+</div>
+<div class="w-16 h-16 rounded-full border-4 border-on-tertiary/20 flex items-center justify-center relative">
+<div class="absolute inset-0 border-4 border-on-tertiary border-t-transparent rounded-full rotate-45"></div>
+<span class="material-symbols-outlined">bolt</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Bottom Asymmetric Cards -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="md:col-span-1 bg-surface-container-high p-6 rounded-xl flex items-center gap-4">
+<div class="bg-surface-container-lowest p-3 rounded-lg">
+<span class="material-symbols-outlined text-primary">local_shipping</span>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface-variant">In Transit</p>
+<p class="text-xl font-extrabold text-on-surface">14 Shipments</p>
+</div>
+</div>
+<div class="md:col-span-1 bg-surface-container-high p-6 rounded-xl flex items-center gap-4">
+<div class="bg-surface-container-lowest p-3 rounded-lg">
+<span class="material-symbols-outlined text-primary">precision_manufacturing</span>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface-variant">In Cutting</p>
+<p class="text-xl font-extrabold text-on-surface">32 Units</p>
+</div>
+</div>
+<!-- Promotional/Identity Card -->
+<div class="md:col-span-2 bg-secondary-fixed p-1 rounded-xl">
+<div class="bg-surface-container-lowest rounded-lg p-6 flex justify-between items-center">
+<div class="flex items-center gap-4">
+<img alt="Walnut Grain" class="w-12 h-12 rounded-lg object-cover" data-alt="Close-up of polished dark walnut wood grain showing intricate natural patterns and warm tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCg13AqAuqjyz8At5B1oOPoIVHg9Md8JIfPk71gqehwK63ECxtfMf_zG0L6RF4eVq3aAhdVLaXxrNAkKWisFid-ZgyPEAfXHCv7eD5oToHLukARbBrZ_a3PaVMdcNEsgCQ1A7na9WeKE9AkTkM19UvUM_5gL-TYU6cD3eLOwuVV8TF--L2lTV8VagizG-heoPs6K5_4vtzk2zqvUKuN7L39tYfWed1drULAW5QIP3-Mb2FoxDXov2J9WzadPkp5GoLCQQU5HFWZYik"/>
+<div>
+<p class="text-sm font-bold text-on-surface">Supply Shortage Alert</p>
+<p class="text-xs text-on-surface-variant">Walnut stocks are 15% lower than quarterly projection.</p>
+</div>
+</div>
+<button class="p-2 rounded-full border border-outline-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-primary">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<div id="profile-modal" class="hidden fixed inset-0 z-50 items-center justify-center bg-surface-dark/60 px-4 py-8">
+<div class="w-full max-w-xl rounded-3xl bg-surface p-8 shadow-2xl border border-surface-variant relative">
+<button id="close-profile-modal" class="absolute top-4 right-4 text-on-surface-variant hover:text-on-surface font-bold">×</button>
+<h2 class="text-2xl font-bold text-on-surface mb-4">Edit Profile</h2>
+<div class="grid gap-4">
+<div class="flex items-center gap-4">
+<img id="modal-profile-preview" class="w-20 h-20 rounded-full object-cover border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLDDyhcy40xitspMIk7CTpdo95s24yJ0qhmS-sI1wbrousUG8VpSm8IXesbcz4V_b42unBK27j3ZduNK1SIXyEER_h4qXd4m0WIA8fGJKj_jczQUjezpQfbpSRwKD4JvSVQUnm2MP9gaJyWvVf7s9K-IlsvBUiLzTZU0vDgA0PRw6slyPIC2dc1UZzZRStTH3QqFAIA6LLfkq_RFtIw9SpRnW0073xP4iZWmwV5AaD_U6yulPdlyxR9-Up-DOQ8cx9SLDNirVGwr8" alt="Profile Preview" />
+<div>
+<label class="block text-xs uppercase tracking-[0.2em] text-on-surface-variant mb-2">Profile Photo URL</label>
+<input id="modal-photo-url" class="w-full rounded-xl border border-outline-variant bg-surface-container-lowest p-3 text-sm text-on-surface" type="url" placeholder="Paste image URL here" />
+</div>
+</div>
+<div>
+<label class="block text-xs uppercase tracking-[0.2em] text-on-surface-variant mb-2">Display Name</label>
+<input id="modal-full-name" class="w-full rounded-xl border border-outline-variant bg-surface-container-lowest p-3 text-sm text-on-surface" type="text" placeholder="Artisan Admin" />
+</div>
+<div class="flex items-center justify-end gap-3 pt-4 border-t border-surface-variant/50">
+<button id="cancel-profile-modal" class="px-5 py-3 rounded-full bg-surface-container-low text-on-surface-variant font-semibold hover:bg-surface-container-high transition">Cancel</button>
+<button id="save-profile-btn" class="px-5 py-3 rounded-full bg-primary text-on-primary font-semibold hover:opacity-90 transition">Save Changes</button>
+</div>
+</div>
+</div>
+<!-- Contextual FAB (Authority Source: Mandate) -->
+<div class="fixed bottom-8 right-8">
+<button class="bg-primary text-on-primary w-14 h-14 rounded-2xl shadow-xl shadow-primary/40 flex items-center justify-center group active:scale-95 transition-all">
+<span class="material-symbols-outlined text-3xl group-hover:rotate-90 transition-transform duration-300">add</span>
+</button>
+</div>
+<script>
+  const searchInput = document.getElementById('dashboard-search');
+  const downloadReportBtn = document.getElementById('download-report-btn');
+  const manageShiftsBtn = document.getElementById('manage-shifts-btn');
+  const helpLink = document.getElementById('help-link');
+  const logoutLink = document.getElementById('logout-link');
+
+  function showAlert(message) {
+    window.alert(message);
+  }
+
+  async function fetchJson(url, options = {}) {
+    if (options.body && typeof options.body === 'object') {
+      options.headers = {
+        'Content-Type': 'application/json',
+        ...(options.headers || {})
+      };
+      options.body = JSON.stringify(options.body);
+    }
+
+    const response = await fetch(url, options);
+    const data = await response.json();
+    if (!response.ok) {
+      throw new Error(data.error || 'Request failed.');
+    }
+    return data;
+  }
+
+  let currentProfile = null;
+
+  function updateProfileUI(profile) {
+    document.getElementById('profile-name').textContent = profile.full_name || 'Artisan Admin';
+    document.getElementById('profile-title').textContent = profile.role || 'Master Craftsman';
+    document.getElementById('profile-picture').src = profile.photo_url || document.getElementById('profile-picture').src;
+  }
+
+  function openProfileModal() {
+    document.getElementById('modal-full-name').value = currentProfile.full_name || '';
+    document.getElementById('modal-photo-url').value = currentProfile.photo_url || '';
+    document.getElementById('modal-profile-preview').src = currentProfile.photo_url || document.getElementById('profile-picture').src;
+    document.getElementById('profile-modal').classList.remove('hidden');
+    document.getElementById('profile-modal').classList.add('flex');
+  }
+
+  function closeProfileModal() {
+    document.getElementById('profile-modal').classList.add('hidden');
+    document.getElementById('profile-modal').classList.remove('flex');
+  }
+
+  async function loadProfile() {
+    try {
+      currentProfile = await fetchJson('/api/profile');
+      updateProfileUI(currentProfile);
+    } catch (error) {
+      console.error(error);
+      showAlert('Unable to load profile information.');
+    }
+  }
+
+  async function saveProfileChanges() {
+    const fullName = document.getElementById('modal-full-name').value.trim();
+    const photoUrl = document.getElementById('modal-photo-url').value.trim();
+
+    if (!fullName && !photoUrl) {
+      showAlert('Please provide a name or photo URL to save.');
+      return;
+    }
+
+    try {
+      const updated = await fetchJson('/api/profile', {
+        method: 'PUT',
+        body: {
+          fullName,
+          photoUrl
+        }
+      });
+      currentProfile = updated;
+      updateProfileUI(currentProfile);
+      closeProfileModal();
+      showAlert('Profile updated successfully.');
+    } catch (error) {
+      console.error(error);
+      showAlert(error.message);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    loadProfile();
+    document.getElementById('profile-panel')?.addEventListener('click', openProfileModal);
+    document.getElementById('close-profile-modal')?.addEventListener('click', closeProfileModal);
+    document.getElementById('cancel-profile-modal')?.addEventListener('click', closeProfileModal);
+    document.getElementById('modal-photo-url')?.addEventListener('input', (event) => {
+      document.getElementById('modal-profile-preview').src = event.target.value || document.getElementById('profile-picture').src;
+    });
+    document.getElementById('save-profile-btn')?.addEventListener('click', saveProfileChanges);
+  });
+
+  async function performSearch(query) {
+    if (!query) return;
+    try {
+      const results = await fetchJson(`/api/search?q=${encodeURIComponent(query)}`);
+      console.table(results);
+      showAlert(`Search complete: ${results.length} result(s) found. See console for details.`);
+    } catch (error) {
+      console.error(error);
+      showAlert(error.message);
+    }
+  }
+
+  searchInput?.addEventListener('keypress', (event) => {
+    if (event.key === 'Enter') {
+      performSearch(searchInput.value.trim());
+    }
+  });
+
+  downloadReportBtn?.addEventListener('click', async () => {
+    try {
+      const response = await fetch('/api/reports/download');
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error || 'Unable to download report.');
+      }
+      const blob = await response.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'mayondo-report.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showAlert('Report download started.');
+    } catch (error) {
+      console.error(error);
+      showAlert(error.message);
+    }
+  });
+
+  manageShiftsBtn?.addEventListener('click', () => {
+    window.location.href = 'systemsettings.html';
+  });
+
+  helpLink?.addEventListener('click', async (event) => {
+    event.preventDefault();
+    try {
+      const help = await fetchJson('/api/help');
+      showAlert(`${help.title}\n\n${help.message}`);
+    } catch (error) {
+      console.error(error);
+      showAlert(error.message);
+    }
+  });
+
+  logoutLink?.addEventListener('click', async (event) => {
+    event.preventDefault();
+    try {
+      const data = await fetchJson('/api/logout', { method: 'POST' });
+      showAlert(data.message);
+      window.location.href = 'dashboard.html';
+    } catch (error) {
+      console.error(error);
+      showAlert(error.message);
+    }
+  });
+</script>
+</body></html>

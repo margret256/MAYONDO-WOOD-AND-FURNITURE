@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#77574d",
+                    "secondary-fixed": "#ffdbce",
+                    "error-container": "#ffdad6",
+                    "surface-dim": "#dbdad7",
+                    "primary-container": "#5d4037",
+                    "on-background": "#1b1c1a",
+                    "tertiary-fixed": "#d4e5ef",
+                    "inverse-on-surface": "#f2f0ed",
+                    "inverse-primary": "#e7bdb1",
+                    "on-primary-container": "#d4ada1",
+                    "primary-fixed": "#ffdbd0",
+                    "on-tertiary-fixed-variant": "#394951",
+                    "secondary": "#75584d",
+                    "tertiary-fixed-dim": "#b8c9d3",
+                    "secondary-container": "#fed7ca",
+                    "on-primary-fixed": "#2c160e",
+                    "on-secondary-fixed-variant": "#5b4137",
+                    "on-error": "#ffffff",
+                    "inverse-surface": "#30312f",
+                    "outline-variant": "#d4c3be",
+                    "on-surface": "#1b1c1a",
+                    "on-error-container": "#93000a",
+                    "error": "#ba1a1a",
+                    "tertiary": "#23333a",
+                    "on-secondary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed": "#2b160f",
+                    "on-tertiary-fixed": "#0d1e25",
+                    "surface-variant": "#e4e2df",
+                    "primary": "#442a22",
+                    "on-secondary-container": "#795c51",
+                    "surface-container-high": "#eae8e5",
+                    "surface-container-highest": "#e4e2df",
+                    "outline": "#827470",
+                    "on-surface-variant": "#504441",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed-dim": "#e4beb2",
+                    "surface-container-low": "#f5f3f0",
+                    "tertiary-container": "#394951",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#fbf9f6",
+                    "surface-container": "#efeeeb",
+                    "on-primary-fixed-variant": "#5d4037",
+                    "primary-fixed-dim": "#e7bdb1",
+                    "background": "#fbf9f6",
+                    "surface": "#fbf9f6",
+                    "on-tertiary-container": "#a7b8c1"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #dbdad7;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-secondary-container">
+<!-- Side Navigation Shell -->
+<nav class="h-screen w-72 fixed left-0 top-0 bg-[#f5f3f0] dark:bg-[#1b1c1a] flex flex-col py-8 pr-4 z-50">
+<div class="px-8 mb-10">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" data-icon="forest">forest</span>
+</div>
+<div>
+<h1 class="font-manrope text-lg font-black text-[#442a22] dark:text-[#ffffff] leading-none">Mayondo Wood</h1>
+<p class="text-xs text-on-surface-variant opacity-70">The Modern Craftsman</p>
+</div>
+</div>
+</div>
+<div class="flex-1 space-y-1">
+<a class="flex items-center gap-4 px-8 py-4 text-[#504441] dark:text-[#dbdad7] opacity-70 hover:opacity-100 hover:translate-x-1 transition-transform duration-300 font-manrope text-base tracking-wide active:scale-95 duration-150" href="dashboard.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-8 py-4 text-[#504441] dark:text-[#dbdad7] opacity-70 hover:opacity-100 hover:translate-x-1 transition-transform duration-300 font-manrope text-base tracking-wide active:scale-95 duration-150" href="inventorylist.html">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span>Inventory</span>
+</a>
+<a class="flex items-center gap-4 px-8 py-4 text-[#504441] dark:text-[#dbdad7] opacity-70 hover:opacity-100 hover:translate-x-1 transition-transform duration-300 font-manrope text-base tracking-wide active:scale-95 duration-150" href="sales.html">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span>Sales</span>
+</a>
+<!-- Active Tab: Reports -->
+<a class="flex items-center gap-4 px-8 py-4 bg-[#ffffff] dark:bg-[#23333a] text-[#442a22] dark:text-[#fed7ca] font-bold rounded-l-none rounded-r-full shadow-sm font-manrope text-base tracking-wide active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Reports</span>
+</a>
+</div>
+<div class="px-8 mt-auto pt-8 border-t border-outline-variant/10">
+<a class="flex items-center gap-4 py-3 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="text-sm font-medium">Help</span>
+</a>
+<a class="flex items-center gap-4 py-3 text-on-surface-variant hover:text-error transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="text-sm font-medium">Logout</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="ml-72 min-h-screen bg-surface">
+<!-- Header / Top Bar Section -->
+<header class="w-full h-20 sticky top-0 bg-[#fbf9f6]/80 backdrop-blur-md z-40 flex items-center justify-between px-10">
+<div class="flex flex-col">
+<h2 class="font-headline font-extrabold text-2xl text-primary tracking-tight">Reports &amp; Analytics</h2>
+<p class="text-sm text-on-surface-variant">Analyze your workshop's performance and inventory health.</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center bg-surface-container-highest px-4 py-2 rounded-xl text-on-surface-variant">
+<span class="material-symbols-outlined text-sm mr-2" data-icon="calendar_month">calendar_month</span>
+<span class="text-sm font-medium">Oct 1, 2023 - Oct 31, 2023</span>
+<span class="material-symbols-outlined text-sm ml-4 cursor-pointer" data-icon="expand_more">expand_more</span>
+</div>
+<a href="notificationandactivity.html" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</a>
+<div data-profile-open class="w-10 h-10 rounded-full bg-surface-dim overflow-hidden ring-2 ring-primary/10 cursor-pointer">
+<img data-profile-picture alt="User Profile" class="w-full h-full object-cover" data-alt="Close-up portrait of a professional workshop manager in a modern timber studio environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOS6NR_JqbINatBonpDkELIK0xJ1ggtS0Hkd5T88_pqXCjB5ebjPTwjv6yqUh8ElDXCnq2zglPzw6sJQq4WsKBNXwaptzjMHijcCzQtJnZtjov-xoZo4PU5ZHkv0JhD6tGji8VdiMzZNX5QyUCDqFXDA3qTigSz-xzNKnO2fg3qfP1NKQf_SVNehkQa-dUBeMysMbkoOlZP4sYvL6Jk66kXrRtLDiIHSKug3AV3PscgLbH8dITxJ6ARSUuHm6Mehkn4x61347Ia48"/>
+</div>
+</div>
+</header>
+<div class="px-10 py-8 max-w-[1600px] mx-auto">
+<!-- Quick Actions & Controls -->
+<div class="flex flex-wrap items-center justify-between gap-6 mb-10">
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-xl font-headline font-bold text-sm transition-all hover:shadow-lg hover:shadow-primary/20 active:opacity-90">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+                        Generate Sales Report
+                    </button>
+<button class="flex items-center gap-2 bg-tertiary text-on-tertiary px-6 py-3 rounded-xl font-headline font-bold text-sm transition-all hover:shadow-lg hover:shadow-tertiary/20 active:opacity-90">
+<span class="material-symbols-outlined" data-icon="inventory">inventory</span>
+                        Generate Stock Report
+                    </button>
+</div>
+<div class="flex items-center gap-2">
+<div class="text-xs font-bold uppercase tracking-widest text-on-tertiary-container mr-4">Filter View:</div>
+<span class="bg-secondary-container text-on-secondary-container px-4 py-1.5 rounded-full text-xs font-bold uppercase">All Products</span>
+<span class="bg-surface-container-low text-on-surface-variant px-4 py-1.5 rounded-full text-xs font-bold uppercase hover:bg-surface-container-high cursor-pointer transition-colors">Export Logs</span>
+<span class="bg-surface-container-low text-on-surface-variant px-4 py-1.5 rounded-full text-xs font-bold uppercase hover:bg-surface-container-high cursor-pointer transition-colors">Finished Goods</span>
+</div>
+</div>
+<!-- Bento Grid Visualization Area -->
+<div class="grid grid-cols-12 gap-6 mb-10">
+<!-- Main Sales Bar Chart -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest rounded-xl p-8 shadow-sm flex flex-col min-h-[420px]">
+<div class="flex items-center justify-between mb-10">
+<div>
+<h3 class="font-headline font-bold text-lg text-on-surface">Monthly Sales Volume</h3>
+<p class="text-sm text-on-surface-variant">Revenue growth over the last 6 months</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<span class="text-xs font-medium">Lumber</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-tertiary"></div>
+<span class="text-xs font-medium">Furniture</span>
+</div>
+</div>
+</div>
+<div class="flex-1 flex items-end gap-4 pb-4">
+<!-- Bar Chart Simulation -->
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full space-y-1 flex flex-col items-center">
+<div class="w-12 bg-primary/20 rounded-t-lg h-24 group-hover:bg-primary/30 transition-colors"></div>
+<div class="w-12 bg-primary rounded-t-lg h-40"></div>
+</div>
+<span class="mt-4 text-xs font-bold text-on-tertiary-container uppercase">May</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full space-y-1 flex flex-col items-center">
+<div class="w-12 bg-primary/20 rounded-t-lg h-32 group-hover:bg-primary/30 transition-colors"></div>
+<div class="w-12 bg-primary rounded-t-lg h-48"></div>
+</div>
+<span class="mt-4 text-xs font-bold text-on-tertiary-container uppercase">Jun</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full space-y-1 flex flex-col items-center">
+<div class="w-12 bg-primary/20 rounded-t-lg h-28 group-hover:bg-primary/30 transition-colors"></div>
+<div class="w-12 bg-primary rounded-t-lg h-56"></div>
+</div>
+<span class="mt-4 text-xs font-bold text-on-tertiary-container uppercase">Jul</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full space-y-1 flex flex-col items-center">
+<div class="w-12 bg-primary/20 rounded-t-lg h-36 group-hover:bg-primary/30 transition-colors"></div>
+<div class="w-12 bg-primary rounded-t-lg h-64"></div>
+</div>
+<span class="mt-4 text-xs font-bold text-on-tertiary-container uppercase">Aug</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-12 bg-primary rounded-t-lg h-72"></div>
+<span class="mt-4 text-xs font-bold text-on-tertiary-container uppercase">Sep</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-12 bg-primary rounded-t-lg h-52 animate-pulse opacity-80"></div>
+<span class="mt-4 text-xs font-bold text-on-tertiary-container uppercase">Oct</span>
+</div>
+</div>
+</div>
+<!-- Stock Category Pie Chart -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-low rounded-xl p-8 flex flex-col justify-between">
+<div>
+<h3 class="font-headline font-bold text-lg text-on-surface">Stock Distribution</h3>
+<p class="text-sm text-on-surface-variant">Inventory breakdown by category</p>
+</div>
+<div class="relative w-48 h-48 mx-auto my-8">
+<!-- Simulated Pie Chart with SVG -->
+<svg class="w-full h-full -rotate-90" viewbox="0 0 36 36">
+<path class="text-primary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="65, 100" stroke-width="8"></path>
+<path class="text-tertiary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="25, 100" stroke-dashoffset="-65" stroke-width="8"></path>
+<path class="text-secondary-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="10, 100" stroke-dashoffset="-90" stroke-width="8"></path>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-2xl font-black text-primary">84%</span>
+<span class="text-[10px] uppercase font-bold text-on-surface-variant">Capacity</span>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between text-xs font-medium border-b border-outline-variant/10 pb-2">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span>Mahogany Logs</span>
+</div>
+<span class="font-bold">65%</span>
+</div>
+<div class="flex items-center justify-between text-xs font-medium border-b border-outline-variant/10 pb-2">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+<span>Teak Planks</span>
+</div>
+<span class="font-bold">25%</span>
+</div>
+<div class="flex items-center justify-between text-xs font-medium">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-secondary-container border border-outline"></div>
+<span>Fittings &amp; Hardware</span>
+</div>
+<span class="font-bold">10%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Report Preview Area -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Preview Canvas -->
+<div class="lg:col-span-2 bg-surface-container-highest rounded-xl overflow-hidden shadow-sm">
+<div class="p-6 bg-primary text-on-primary flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-headline font-bold">Report Preview: SALES_OCT_2023.pdf</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 hover:bg-white/10 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="print">print</span>
+</button>
+<button class="p-2 hover:bg-white/10 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+</button>
+</div>
+</div>
+<!-- Paper Content Mockup -->
+<div class="p-12 bg-white m-8 shadow-inner min-h-[600px] font-body text-slate-800 rounded-sm custom-scrollbar overflow-y-auto">
+<div class="flex justify-between items-start border-b-2 border-slate-900 pb-8 mb-10">
+<div>
+<h1 class="text-3xl font-black uppercase tracking-tighter text-slate-900 mb-1">Mayondo Wood</h1>
+<p class="text-sm font-medium text-slate-500 uppercase tracking-widest">Official Monthly Report</p>
+</div>
+<div class="text-right">
+<p class="text-xs font-bold text-slate-400 mb-1">REFERENCE</p>
+<p class="text-sm font-black text-slate-900">MWF-2023-OCT-0942</p>
+</div>
+</div>
+<div class="mb-12">
+<h2 class="text-xl font-bold mb-4">Executive Summary</h2>
+<p class="text-slate-600 leading-relaxed">During the period of October 1st to October 31st, MWF recorded a total revenue of <span class="font-bold text-slate-900">$142,500</span>, reflecting a 12% increase from the previous month. This growth is primarily attributed to the high demand for customized African Mahogany office furniture in the regional market.</p>
+</div>
+<table class="w-full text-left mb-12">
+<thead class="bg-slate-50 border-y border-slate-100">
+<tr>
+<th class="py-4 px-2 text-[10px] font-black uppercase tracking-widest text-slate-400">Category</th>
+<th class="py-4 px-2 text-[10px] font-black uppercase tracking-widest text-slate-400">Units Sold</th>
+<th class="py-4 px-2 text-[10px] font-black uppercase tracking-widest text-slate-400">Revenue</th>
+<th class="py-4 px-2 text-[10px] font-black uppercase tracking-widest text-slate-400 text-right">Performance</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr>
+<td class="py-4 px-2 font-bold text-sm">Hardwood Logs</td>
+<td class="py-4 px-2 text-sm">124</td>
+<td class="py-4 px-2 text-sm">$48,200</td>
+<td class="py-4 px-2 text-sm text-right text-emerald-600 font-bold">+4%</td>
+</tr>
+<tr>
+<td class="py-4 px-2 font-bold text-sm">Finished Tables</td>
+<td class="py-4 px-2 text-sm">42</td>
+<td class="py-4 px-2 text-sm">$65,000</td>
+<td class="py-4 px-2 text-sm text-right text-emerald-600 font-bold">+18%</td>
+</tr>
+<tr>
+<td class="py-4 px-2 font-bold text-sm">Joinery Accents</td>
+<td class="py-4 px-2 text-sm">215</td>
+<td class="py-4 px-2 text-sm">$29,300</td>
+<td class="py-4 px-2 text-sm text-right text-slate-400 font-bold">Stable</td>
+</tr>
+</tbody>
+</table>
+<div class="p-6 bg-slate-900 text-white rounded-lg flex items-center justify-between">
+<span class="text-sm font-medium text-slate-400">Net Operational Value:</span>
+<span class="text-2xl font-black">$142,500.00</span>
+</div>
+</div>
+</div>
+<!-- Manager Insights Sidebar -->
+<div class="space-y-6">
+<div class="bg-primary-container text-on-primary-container p-6 rounded-xl relative overflow-hidden">
+<div class="relative z-10">
+<h4 class="font-headline font-bold text-lg mb-2">Manager's Insight</h4>
+<p class="text-sm opacity-80 mb-6">Finished goods are yielding 40% higher margins than raw timber exports. Strategic pivot recommended.</p>
+<button class="text-xs font-bold uppercase tracking-widest underline decoration-2 underline-offset-4">View Full Strategy</button>
+</div>
+<div class="absolute -right-10 -bottom-10 opacity-10">
+<span class="material-symbols-outlined text-[160px]" data-icon="lightbulb">lightbulb</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl">
+<h4 class="font-headline font-bold text-sm text-on-surface-variant uppercase tracking-widest mb-4">Stock Alerts</h4>
+<div class="space-y-4">
+<div class="flex gap-4 items-start">
+<div class="w-2 h-2 rounded-full bg-error mt-2"></div>
+<div>
+<p class="text-sm font-bold">Teak Plank Shortage</p>
+<p class="text-xs text-on-surface-variant">Current levels below 15%. Re-order immediate.</p>
+</div>
+</div>
+<div class="flex gap-4 items-start">
+<div class="w-2 h-2 rounded-full bg-surface-tint mt-2"></div>
+<div>
+<p class="text-sm font-bold">Mahogany Overstock</p>
+<p class="text-xs text-on-surface-variant">Category 4 logs exceeding rack capacity by 8%.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-high p-6 rounded-xl border border-outline-variant/10">
+<h4 class="font-headline font-bold text-sm text-on-surface-variant uppercase tracking-widest mb-4">Recent Reports</h4>
+<div class="space-y-3">
+<div class="flex items-center justify-between group cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="picture_as_pdf">picture_as_pdf</span>
+<span class="text-xs font-bold">SEP_2023_SALES</span>
+</div>
+<span class="material-symbols-outlined text-sm opacity-0 group-hover:opacity-100 transition-opacity" data-icon="visibility">visibility</span>
+</div>
+<div class="flex items-center justify-between group cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="picture_as_pdf">picture_as_pdf</span>
+<span class="text-xs font-bold">Q3_STOCK_AUDIT</span>
+</div>
+<span class="material-symbols-outlined text-sm opacity-0 group-hover:opacity-100 transition-opacity" data-icon="visibility">visibility</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script src="profile-popup.js"></script>
+</body></html>

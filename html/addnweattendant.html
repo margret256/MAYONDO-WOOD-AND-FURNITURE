@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Add New Attendant | Mayondo Wood</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed": "#ffdbce",
+                    "inverse-on-surface": "#f2f0ed",
+                    "tertiary-fixed": "#d4e5ef",
+                    "surface-container": "#efeeeb",
+                    "inverse-surface": "#30312f",
+                    "primary-container": "#5d4037",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#e4e2df",
+                    "outline-variant": "#d4c3be",
+                    "on-primary-fixed-variant": "#5d4037",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#504441",
+                    "primary-fixed": "#ffdbd0",
+                    "background": "#fbf9f6",
+                    "error-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "surface": "#fbf9f6",
+                    "surface-bright": "#fbf9f6",
+                    "on-secondary-fixed": "#2b160f",
+                    "surface-container-low": "#f5f3f0",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-container": "#394951",
+                    "on-primary-fixed": "#2c160e",
+                    "on-surface": "#1b1c1a",
+                    "on-tertiary-fixed": "#0d1e25",
+                    "secondary": "#75584d",
+                    "on-secondary-container": "#795c51",
+                    "surface-container-highest": "#e4e2df",
+                    "on-error": "#ffffff",
+                    "secondary-fixed-dim": "#e4beb2",
+                    "inverse-primary": "#e7bdb1",
+                    "on-secondary-fixed-variant": "#5b4137",
+                    "on-tertiary-fixed-variant": "#394951",
+                    "surface-dim": "#dbdad7",
+                    "tertiary-fixed-dim": "#b8c9d3",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#23333a",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed-dim": "#e7bdb1",
+                    "secondary-container": "#fed7ca",
+                    "primary": "#442a22",
+                    "on-tertiary-container": "#a7b8c1",
+                    "surface-tint": "#77574d",
+                    "on-background": "#1b1c1a",
+                    "outline": "#827470",
+                    "surface-container-high": "#eae8e5",
+                    "on-primary-container": "#d4ada1"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-header {
+            background: rgba(251, 249, 246, 0.8);
+            backdrop-filter: blur(20px);
+        }
+        .wood-gradient {
+            background: linear-gradient(135deg, #442a22 0%, #5d4037 100%);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<!-- Side Navigation Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-stone-100 dark:bg-stone-900 flex flex-col py-8 z-50">
+<div class="px-6 mb-10">
+<h1 class="font-headline font-bold text-xl text-[#1b1c1a] dark:text-[#fbf9f6] tracking-tight">Mayondo Wood</h1>
+<p class="font-headline font-semibold text-xs text-[#504441] dark:text-[#dbdad7] opacity-60">The Modern Craftsman</p>
+</div>
+<nav class="flex-1 space-y-1 px-4">
+<a class="flex items-center gap-3 px-4 py-3 text-[#504441] dark:text-[#dbdad7] font-headline font-semibold tracking-tight hover:bg-stone-200 dark:hover:bg-stone-800 transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#504441] dark:text-[#dbdad7] font-headline font-semibold tracking-tight hover:bg-stone-200 dark:hover:bg-stone-800 transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+                Inventory
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#504441] dark:text-[#dbdad7] font-headline font-semibold tracking-tight hover:bg-stone-200 dark:hover:bg-stone-800 transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">payments</span>
+                Sales
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#504441] dark:text-[#dbdad7] font-headline font-semibold tracking-tight hover:bg-stone-200 dark:hover:bg-stone-800 transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                Reports
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#442a22] dark:text-[#fed7ca] border-r-4 border-[#442a22] bg-stone-200/50 dark:bg-stone-800/50 font-headline font-semibold tracking-tight transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</nav>
+<div class="px-4 mt-auto">
+<div class="p-4 bg-surface-container rounded-xl flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary font-bold">JD</div>
+<div>
+<p class="text-xs font-bold text-on-surface">James Doe</p>
+<p class="text-[10px] text-on-surface-variant">Master Craftsman</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] z-40 flex justify-between items-center px-8 h-16 ml-64 bg-[#fbf9f6]/80 backdrop-blur-md shadow-sm">
+<div class="flex items-center bg-surface-dim px-4 py-2 rounded-lg w-96 group focus-within:ring-2 focus-within:ring-primary transition-all">
+<span class="material-symbols-outlined text-on-surface-variant text-sm mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full font-body placeholder:text-on-surface-variant/60" placeholder="Search staff, orders, or timber stock..." type="text"/>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant/30"></div>
+<div class="flex items-center gap-2">
+<span class="text-sm font-semibold text-primary">MWF Management</span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 pb-12 px-12 min-h-screen">
+<div class="max-w-6xl mx-auto">
+<!-- Breadcrumbs & Header -->
+<div class="mb-10">
+<nav class="flex items-center gap-2 text-on-surface-variant text-sm font-medium mb-2">
+<a class="hover:text-primary" href="#">Settings</a>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<a class="hover:text-primary" href="#">Team Management</a>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-primary font-bold">Add New Attendant</span>
+</nav>
+<h2 class="text-4xl font-headline font-extrabold text-on-surface tracking-tight">Onboard New Personnel</h2>
+<p class="text-on-surface-variant max-w-2xl mt-2">Initialize the digital profile for a new team member. Ensure all details match the official employment contract for payroll and security clearance.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Form Section -->
+<div class="lg:col-span-8 bg-surface-container-lowest rounded-xl p-8 shadow-sm">
+<form id="attendant-form" class="space-y-8">
+<!-- Profile Image Upload Area -->
+<div class="flex items-center gap-8 pb-8 border-b border-outline-variant/20">
+<div class="relative group">
+<div class="w-32 h-32 rounded-xl bg-surface-container-highest flex flex-col items-center justify-center border-2 border-dashed border-outline text-on-surface-variant overflow-hidden group-hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-3xl mb-1">add_a_photo</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Upload Photo</span>
+</div>
+<input id="attendant-photo" class="absolute inset-0 opacity-0 cursor-pointer" type="file" accept="image/*"/>
+</div>
+<div class="flex-1">
+<h4 class="font-headline font-bold text-on-surface">Staff Portrait</h4>
+<p class="text-sm text-on-surface-variant mt-1">Recommended: 400x400px. Professional background required for client-facing roles.</p>
+<div class="mt-3 flex gap-2">
+<button class="px-4 py-1.5 text-xs font-bold border border-outline-variant text-on-surface-variant rounded-full hover:bg-surface-container transition-colors" type="button">Browse Files</button>
+<button class="px-4 py-1.5 text-xs font-bold text-error hover:bg-error-container/20 rounded-full transition-colors" type="button">Remove</button>
+</div>
+</div>
+</div>
+<!-- Basic Information Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-xs font-bold text-on-surface-variant uppercase tracking-widest ml-1">Full Name</label>
+<input id="attendant-name" class="w-full bg-surface-container-highest border-none rounded-lg focus:ring-2 focus:ring-primary text-on-surface p-4 font-medium transition-all" placeholder="e.g. Samuel Okoro" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-bold text-on-surface-variant uppercase tracking-widest ml-1">Email Address</label>
+<input id="attendant-email" class="w-full bg-surface-container-highest border-none rounded-lg focus:ring-2 focus:ring-primary text-on-surface p-4 font-medium transition-all" placeholder="samuel.o@mayondowood.com" type="email"/>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-bold text-on-surface-variant uppercase tracking-widest ml-1">Phone Number</label>
+<input id="attendant-phone" class="w-full bg-surface-container-highest border-none rounded-lg focus:ring-2 focus:ring-primary text-on-surface p-4 font-medium transition-all" placeholder="+256 700 000 000" type="tel"/>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-bold text-on-surface-variant uppercase tracking-widest ml-1">Professional Role</label>
+<select id="attendant-role" class="w-full bg-surface-container-highest border-none rounded-lg focus:ring-2 focus:ring-primary text-on-surface p-4 font-medium appearance-none transition-all">
+<option value="">Select Department</option>
+<option>Inventory Specialist</option>
+<option>Sales Lead</option>
+<option>Delivery/Logistics</option>
+<option>Procurement Officer</option>
+<option>Quality Control</option>
+<option>Design Consultant</option>
+<option>Accounting Specialist</option>
+<option>Customer Experience</option>
+</select>
+</div>
+</div>
+<!-- Status & Permissions -->
+<div class="pt-4 space-y-4">
+<h4 class="font-headline font-bold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+                                Operational Status
+                            </h4>
+<div class="grid grid-cols-2 gap-4">
+<label class="relative flex items-center p-4 bg-surface-container-low rounded-xl cursor-pointer hover:bg-surface-container transition-colors group">
+<input id="attendant-status-active" checked="" class="w-5 h-5 text-primary focus:ring-primary border-outline-variant bg-surface-container-highest" name="status" type="radio" value="Active"/>
+<div class="ml-4">
+<p class="font-bold text-on-surface">Active</p>
+<p class="text-xs text-on-surface-variant">Grant immediate system access</p>
+</div>
+</label>
+<label class="relative flex items-center p-4 bg-surface-container-low rounded-xl cursor-pointer hover:bg-surface-container transition-colors group">
+<input id="attendant-status-offduty" class="w-5 h-5 text-primary focus:ring-primary border-outline-variant bg-surface-container-highest" name="status" type="radio" value="Off-duty"/>
+<div class="ml-4">
+<p class="font-bold text-on-surface">Off-duty</p>
+<p class="text-xs text-on-surface-variant">Profile created, access restricted</p>
+</div>
+</label>
+</div>
+</div>
+<!-- Actions -->
+<div class="pt-8 flex items-center justify-end gap-4">
+<button class="px-8 py-3 font-headline font-bold text-on-surface-variant hover:bg-surface-container-low rounded-lg transition-all" type="button">Cancel</button>
+<button class="px-10 py-3 wood-gradient text-on-primary font-headline font-bold rounded-lg shadow-lg hover:opacity-90 active:scale-[0.98] transition-all flex items-center gap-2" type="submit">
+<span class="material-symbols-outlined text-sm">person_add</span>
+                                Confirm Registration
+                            </button>
+</div>
+</form>
+</div>
+<!-- Preview Section -->
+<div class="lg:col-span-4 space-y-6">
+<div class="bg-surface-container p-1 rounded-2xl">
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
+<div class="h-32 wood-gradient flex items-end px-6 pb-4">
+<div class="bg-white/10 backdrop-blur-md px-3 py-1 rounded-full border border-white/20">
+<p class="text-[10px] text-white font-bold uppercase tracking-widest">Profile Preview</p>
+</div>
+</div>
+<div class="px-6 pb-8 -mt-12 text-center">
+<div class="inline-block relative">
+<img id="preview-photo" class="w-24 h-24 rounded-2xl object-cover border-4 border-surface shadow-md mx-auto" data-alt="portrait of a professional man in a workshop setting with warm natural lighting and woodwork tools in the background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmFBQZNIDpoOOTQ3cDj56geazNKA2BdiHf5nuh3ye2-JKHnEistBYvQWwR_h91xPPLnUc0Bqh609_MaBIu9MJ5k5DSO3LJfbqz96fKZ8x7FZQa2L9ZDCHA_yDUwfQ4B8kQJwNTNnj7LOEk2WCvBlGp7q0QPtBD7GviVOiMoeqW4YiR5x52cBiqug5s_Vkt0CeFgKANxGOwVxr2EG1k9ZI6K3uhsG_sUTfvMmN7BcGM_BMclYBGjU-mIfcFPfqlIqs1pPRnY--ZVaw"/>
+<div class="absolute bottom-0 right-0 w-6 h-6 bg-green-500 border-2 border-surface rounded-full"></div>
+</div>
+<h3 id="preview-name" class="mt-4 font-headline font-extrabold text-xl text-on-surface">New Attendant</h3>
+<p id="preview-role" class="text-primary font-bold text-sm">Role Pending Selection</p>
+<div class="mt-6 grid grid-cols-2 gap-2 text-left">
+<div class="p-3 bg-surface-container-low rounded-lg">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase opacity-50">Department</p>
+<p id="preview-department" class="text-xs font-bold text-on-surface">TBD</p>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase opacity-50">Hire Date</p>
+<p id="preview-hiredate" class="text-xs font-bold text-on-surface">Oct 24, 2023</p>
+</div>
+</div>
+<div class="mt-4 p-4 border border-outline-variant/30 rounded-xl bg-surface/50 text-left space-y-3">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-sm text-tertiary">mail</span>
+<span id="preview-email" class="text-xs font-medium text-on-surface-variant truncate">Email not provided</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-sm text-tertiary">call</span>
+<span id="preview-phone" class="text-xs font-medium text-on-surface-variant">Contact not provided</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Helpful Tip Bento Card -->
+<div class="bg-tertiary text-on-tertiary p-6 rounded-2xl shadow-lg relative overflow-hidden">
+<div class="relative z-10">
+<span class="material-symbols-outlined text-tertiary-fixed-dim text-4xl mb-4">lightbulb</span>
+<h4 class="font-headline font-bold text-lg mb-2">Did you know?</h4>
+<p class="text-sm text-on-tertiary-container leading-relaxed">Assigning roles correctly ensures the attendant sees only the tools relevant to their workshop or showroom duties.</p>
+<a class="inline-flex items-center gap-2 mt-4 text-xs font-bold text-tertiary-fixed-dim hover:underline" href="#">
+                                Learn about role permissions
+                                <span class="material-symbols-outlined text-xs">arrow_forward</span>
+</a>
+</div>
+<!-- Background texture -->
+<div class="absolute -right-12 -bottom-12 w-48 h-48 bg-white/5 rounded-full blur-3xl"></div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB (Hidden on this transactional screen as per instructions) -->
+<!-- Suppression logic: Page is transactional "Add New Attendant" form -->
+<script>
+  const attendantForm = document.getElementById('attendant-form');
+  const photoInput = document.getElementById('attendant-photo');
+  const nameInput = document.getElementById('attendant-name');
+  const emailInput = document.getElementById('attendant-email');
+  const phoneInput = document.getElementById('attendant-phone');
+  const roleSelect = document.getElementById('attendant-role');
+  const previewPhoto = document.getElementById('preview-photo');
+  const previewName = document.getElementById('preview-name');
+  const previewRole = document.getElementById('preview-role');
+  const previewDepartment = document.getElementById('preview-department');
+  const previewHireDate = document.getElementById('preview-hiredate');
+  const previewEmail = document.getElementById('preview-email');
+  const previewPhone = document.getElementById('preview-phone');
+  let photoDataUrl = null;
+
+  function formatDate(date) {
+    const d = new Date(date);
+    return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+  }
+
+  function getSelectedStatus() {
+    const selected = document.querySelector('input[name="status"]:checked');
+    return selected?.value || 'Active';
+  }
+
+  function updatePreview() {
+    previewName.textContent = nameInput.value.trim() || 'New Attendant';
+    previewRole.textContent = roleSelect.value ? roleSelect.value : 'Role Pending Selection';
+    previewDepartment.textContent = roleSelect.value ? roleSelect.value : 'TBD';
+    previewEmail.textContent = emailInput.value.trim() || 'Email not provided';
+    previewPhone.textContent = phoneInput.value.trim() || 'Contact not provided';
+    previewHireDate.textContent = formatDate(new Date());
+  }
+
+  photoInput.addEventListener('change', (event) => {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      previewPhoto.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  [nameInput, emailInput, phoneInput, roleSelect].forEach((field) => {
+    field.addEventListener('input', updatePreview);
+  });
+
+  const statusRadios = document.querySelectorAll('input[name="status"]');
+  statusRadios.forEach((radio) => radio.addEventListener('change', updatePreview));
+
+  attendantForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const fullName = nameInput.value.trim();
+    const email = emailInput.value.trim();
+    const phone = phoneInput.value.trim();
+    const role = roleSelect.value;
+    const status = getSelectedStatus();
+    const department = role || 'TBD';
+    const hireDate = new Date().toISOString().slice(0, 10);
+
+    if (!fullName || !email || !role) {
+      window.alert('Full name, email address, and professional role are required.');
+      return;
+    }
+
+    try {
+      const response = await fetch('/api/attendants', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName,
+          email,
+          phone,
+          role,
+          status,
+          department,
+          hireDate,
+          photoUrl: photoDataUrl || null
+        })
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || 'Unable to save attendant.');
+      }
+
+      window.alert('Attendant profile saved. Redirecting to team list.');
+      window.location.href = 'systemsettings.html';
+    } catch (error) {
+      console.error(error);
+      window.alert(error.message);
+    }
+  });
+
+  updatePreview();
+</script>
+</body></html>

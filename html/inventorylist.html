@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Inventory Management | Mayondo Wood</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#d4c3be",
+                        "error": "#ba1a1a",
+                        "outline": "#827470",
+                        "on-secondary-fixed-variant": "#5b4137",
+                        "surface-container-highest": "#e4e2df",
+                        "secondary-fixed-dim": "#e4beb2",
+                        "surface-tint": "#77574d",
+                        "on-surface-variant": "#504441",
+                        "secondary-fixed": "#ffdbce",
+                        "primary-fixed-dim": "#e7bdb1",
+                        "tertiary-container": "#394951",
+                        "surface-container-high": "#eae8e5",
+                        "surface-bright": "#fbf9f6",
+                        "on-tertiary-container": "#a7b8c1",
+                        "background": "#fbf9f6",
+                        "tertiary-fixed": "#d4e5ef",
+                        "surface": "#fbf9f6",
+                        "surface-container": "#efeeeb",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#394951",
+                        "on-surface": "#1b1c1a",
+                        "tertiary-fixed-dim": "#b8c9d3",
+                        "inverse-surface": "#30312f",
+                        "inverse-on-surface": "#f2f0ed",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#5d4037",
+                        "primary-container": "#5d4037",
+                        "secondary-container": "#fed7ca",
+                        "primary-fixed": "#ffdbd0",
+                        "inverse-primary": "#e7bdb1",
+                        "tertiary": "#23333a",
+                        "surface-container-low": "#f5f3f0",
+                        "secondary": "#75584d",
+                        "primary": "#442a22",
+                        "on-tertiary-fixed": "#0d1e25",
+                        "on-secondary-fixed": "#2b160f",
+                        "on-primary-fixed": "#2c160e",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#d4ada1",
+                        "surface-variant": "#e4e2df",
+                        "on-secondary-container": "#795c51",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#dbdad7",
+                        "on-error": "#ffffff",
+                        "on-background": "#1b1c1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-headline { font-family: 'Manrope', sans-serif; }
+        .glass-header { backdrop-filter: blur(20px); }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- SideNavBar Shell -->
+<aside class="h-screen w-72 left-0 top-0 fixed bg-[#f5f3f0] dark:bg-[#dbdad7]/5 flex flex-col py-8 px-4 z-50">
+<div class="mb-10 px-4">
+<h1 class="text-primary font-headline font-black text-2xl tracking-tighter">MWF Admin</h1>
+<p class="text-on-surface-variant text-xs font-medium uppercase tracking-widest mt-1">The Modern Craftsman</p>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-3 text-[#504441] dark:text-[#e4e2df] px-4 py-3 hover:bg-[#e4e2df] dark:hover:bg-[#dbdad7]/20 rounded-lg transition-all" href="dashboard.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-inter font-medium text-sm tracking-wide">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 bg-[#442a22] text-white rounded-lg px-4 py-3 shadow-lg translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-inter font-medium text-sm tracking-wide">Inventory</span>
+</a>
+<a class="flex items-center gap-3 text-[#504441] dark:text-[#e4e2df] px-4 py-3 hover:bg-[#e4e2df] dark:hover:bg-[#dbdad7]/20 rounded-lg transition-all" href="newstockentry.html">
+<span class="material-symbols-outlined">add_box</span>
+<span class="font-inter font-medium text-sm tracking-wide">New Stock Entry</span>
+</a>
+<a class="flex items-center gap-3 text-[#504441] dark:text-[#e4e2df] px-4 py-3 hover:bg-[#e4e2df] dark:hover:bg-[#dbdad7]/20 rounded-lg transition-all" href="sales.html">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-inter font-medium text-sm tracking-wide">Sales</span>
+</a>
+<a class="flex items-center gap-3 text-[#504441] dark:text-[#e4e2df] px-4 py-3 hover:bg-[#e4e2df] dark:hover:bg-[#dbdad7]/20 rounded-lg transition-all" href="reportsandanalystics.html">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-inter font-medium text-sm tracking-wide">Reports</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-outline-variant/20 space-y-2">
+<button class="w-full mb-4 bg-primary text-on-primary py-3 rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+<span>New Order</span>
+</button>
+<a class="flex items-center gap-3 text-[#504441] px-4 py-2 hover:bg-[#e4e2df] rounded-lg transition-all" href="systemsettings.html">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-inter font-medium text-sm tracking-wide">Settings</span>
+</a>
+<a class="flex items-center gap-3 text-error px-4 py-2 hover:bg-error-container/20 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-inter font-medium text-sm tracking-wide">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-72 min-h-screen">
+<!-- TopAppBar Header -->
+<header class="sticky top-0 z-40 bg-[#fbf9f6]/80 backdrop-blur-md px-8 h-16 flex justify-between items-center w-full shadow-[0_32px_64px_rgba(68,42,34,0.06)]">
+<div class="flex items-center gap-8">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-dim border-none rounded-full text-sm focus:ring-2 focus:ring-primary w-64 transition-all" placeholder="Search inventory..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<a href="notificationandactivity.html" class="p-2 text-primary hover:bg-surface-container-low rounded-full transition-colors relative inline-flex">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</a>
+<div data-profile-open class="flex items-center gap-3 pl-4 border-l border-outline-variant/30 cursor-pointer">
+<div class="text-right">
+<p data-profile-name class="text-sm font-bold text-primary">Artisan Admin</p>
+<p data-profile-title class="text-[10px] uppercase tracking-tighter text-on-surface-variant">Master Woodworker</p>
+</div>
+<img data-profile-picture class="w-10 h-10 rounded-full border-2 border-primary-fixed shadow-sm" data-alt="professional portrait of a middle-aged craftsman in a workshop setting with warm lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0bZ4iQTFgf1DIJIzFHTR7MyZ0ZOPjsN3gNMWB-WPmgS5aqVSvgsUZEukaObm98GorSVceMEJ2UXUVJGyJ4TsCQAeanYEUSpnPEAXiY--KSmPjpaDFCL_t3qYEksWBglC2nYKDdhhc5fge1PtNLFfyZUOlBkCu1rOey-N4xxN7ewnL9znavZiBx6wE5YWjOIJA3BMNn53lq-oXnLFyPTpojrIbtBaMbIK7ldfEIHHx1_Wz9n0b98lYBxM3aS3FwD_LVJybzp_pN6g"/>
+</div>
+</div>
+</header>
+<div class="p-8 space-y-8">
+<!-- Bento Stats Grid -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="col-span-2 bg-gradient-to-br from-primary to-primary-container p-8 rounded-xl shadow-xl flex flex-col justify-between min-h-[180px]">
+<div class="flex justify-between items-start">
+<span class="text-on-primary/80 font-medium tracking-wide">Total Stock Value</span>
+<span class="material-symbols-outlined text-on-primary">payments</span>
+</div>
+<div>
+<p class="text-4xl font-headline font-extrabold text-on-primary">$1,248,500.00</p>
+<p class="text-on-primary-container text-sm mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_up</span>
+                            +12.5% from last month
+                        </p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm flex flex-col justify-between border-b-2 border-primary">
+<div class="flex justify-between items-start">
+<span class="text-on-surface-variant text-sm font-bold">Lumber Volume</span>
+<span class="material-symbols-outlined text-secondary">forest</span>
+</div>
+<div>
+<p class="text-2xl font-headline font-bold text-on-surface">4,280 m³</p>
+<p class="text-on-surface-variant text-xs mt-1">12 new arrivals today</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm flex flex-col justify-between border-b-2 border-tertiary">
+<div class="flex justify-between items-start">
+<span class="text-on-surface-variant text-sm font-bold">Active Orders</span>
+<span class="material-symbols-outlined text-tertiary">architecture</span>
+</div>
+<div>
+<p class="text-2xl font-headline font-bold text-on-surface">84 Units</p>
+<p class="text-on-surface-variant text-xs mt-1">Processing in workshop</p>
+</div>
+</div>
+</section>
+<!-- Main Inventory Table Section -->
+<section class="bg-surface-container-lowest rounded-xl shadow-[0_8px_32px_rgba(68,42,34,0.04)] overflow-hidden">
+<div class="px-8 py-6 flex justify-between items-center border-b border-surface-container-low">
+<div>
+<h2 class="text-xl font-headline font-extrabold text-primary">Timber &amp; Furniture Stock</h2>
+<p class="text-on-surface-variant text-sm">Real-time inventory levels and valuation</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-container-low text-on-surface-variant text-sm font-semibold hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+                            Filter
+                        </button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-tertiary text-on-tertiary text-sm font-semibold hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-sm">download</span>
+                            Export CSV
+                        </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low">
+<th class="px-8 py-4 text-[10px] font-bold uppercase tracking-[0.2em] text-on-tertiary-container">Product Name</th>
+<th class="px-6 py-4 text-[10px] font-bold uppercase tracking-[0.2em] text-on-tertiary-container">Type</th>
+<th class="px-6 py-4 text-[10px] font-bold uppercase tracking-[0.2em] text-on-tertiary-container">Quality</th>
+<th class="px-6 py-4 text-[10px] font-bold uppercase tracking-[0.2em] text-on-tertiary-container">Quantity</th>
+<th class="px-6 py-4 text-[10px] font-bold uppercase tracking-[0.2em] text-on-tertiary-container">Cost Price</th>
+<th class="px-6 py-4 text-[10px] font-bold uppercase tracking-[0.2em] text-on-tertiary-container">Supplier</th>
+<th class="px-8 py-4 text-[10px] font-bold uppercase tracking-[0.2em] text-on-tertiary-container">Actions</th>
+</tr>
+</thead>
+<tbody id="inventory-table-body" class="divide-y divide-surface-container-low">
+<tr>
+<td colspan="7" class="px-8 py-10 text-center text-sm text-on-surface-variant">Loading inventory...</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination/Footer -->
+<div class="px-8 py-4 flex justify-between items-center bg-surface-container-low/10">
+<p class="text-xs text-on-surface-variant">Showing 1 to 10 of 124 products</p>
+<div class="flex gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container-low text-on-surface transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-primary text-on-primary font-bold text-xs">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-surface-container-low text-on-surface text-xs">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-surface-container-low text-on-surface text-xs">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container-low text-on-surface transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Bottom Content: Quick Actions & Log -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="md:col-span-1 space-y-6">
+<h3 class="text-lg font-headline font-bold text-primary px-2">Quick Stock Actions</h3>
+<div class="bg-surface-container-low p-6 rounded-xl space-y-4">
+<button class="w-full flex items-center justify-between p-4 bg-surface-container-lowest rounded-lg group hover:bg-primary hover:text-on-primary transition-all shadow-sm">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-semibold text-sm">Adjust Inventory</span>
+</div>
+<span class="material-symbols-outlined text-sm">arrow_forward_ios</span>
+</button>
+<button class="w-full flex items-center justify-between p-4 bg-surface-container-lowest rounded-lg group hover:bg-primary hover:text-on-primary transition-all shadow-sm">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined">qr_code_scanner</span>
+<span class="font-semibold text-sm">Scan Tag</span>
+</div>
+<span class="material-symbols-outlined text-sm">arrow_forward_ios</span>
+</button>
+</div>
+</div>
+<div class="md:col-span-2 space-y-6">
+<h3 class="text-lg font-headline font-bold text-primary px-2">Recent Logistics Activity</h3>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/10">
+<div class="p-4 flex items-center gap-4 border-b border-surface-container-low">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<div class="flex-1">
+<p class="text-sm font-bold text-on-surface">Critical Low Stock Warning</p>
+<p class="text-xs text-on-surface-variant">Oak Lumber (LBR-OAK-22) is below 15 units.</p>
+</div>
+<span class="text-[10px] font-bold text-outline uppercase">2 mins ago</span>
+</div>
+<div class="p-4 flex items-center gap-4 border-b border-surface-container-low">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<div class="flex-1">
+<p class="text-sm font-bold text-on-surface">New Supplier Shipment</p>
+<p class="text-xs text-on-surface-variant">25x Mahogany Logs delivered by Forest Union.</p>
+</div>
+<span class="text-[10px] font-bold text-outline uppercase">1 hour ago</span>
+</div>
+<div class="p-4 flex items-center gap-4">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+<div class="flex-1">
+<p class="text-sm font-bold text-on-surface">Order Shipped</p>
+<p class="text-xs text-on-surface-variant">Order #98322 (5x Bespoke Desks) dispatched.</p>
+</div>
+<span class="text-[10px] font-bold text-outline uppercase">4 hours ago</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB for quick entry -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center hover:scale-105 active:scale-95 transition-transform z-50">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+<script>
+  const tableBody = document.getElementById('inventory-table-body');
+
+  function getIconForType(type) {
+    const typeMap = {
+      'Hardwood Lumbar': 'texture',
+      'Softwood Lumbar': 'layers',
+      'Finished Furniture': 'chair',
+      'Veneer Sheets': 'nest_multi_room'
+    };
+    return typeMap[type] || 'inventory_2';
+  }
+
+  function getContainerColorForType(type) {
+    const colorMap = {
+      'Hardwood Lumbar': 'bg-secondary-container text-on-secondary-container',
+      'Softwood Lumbar': 'bg-tertiary-fixed text-on-tertiary-fixed-variant',
+      'Finished Furniture': 'bg-primary-container text-on-primary-container',
+      'Veneer Sheets': 'bg-surface-container-highest text-primary'
+    };
+    return colorMap[type] || 'bg-secondary-container text-on-secondary-container';
+  }
+
+  function getCategoryBadgeColor(type) {
+    const badgeMap = {
+      'Hardwood Lumbar': 'bg-tertiary-fixed text-on-tertiary-fixed-variant',
+      'Softwood Lumbar': 'bg-tertiary-fixed text-on-tertiary-fixed-variant',
+      'Finished Furniture': 'bg-secondary-fixed text-on-secondary-fixed-variant',
+      'Veneer Sheets': 'bg-tertiary-fixed text-on-tertiary-fixed-variant'
+    };
+    return badgeMap[type] || 'bg-tertiary-fixed text-on-tertiary-fixed-variant';
+  }
+
+  function formatPrice(price) {
+    if (!price) return 'N/A';
+    return '$' + parseFloat(price).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  async function loadInventory() {
+    try {
+      const response = await fetch('/api/inventory');
+      const items = await response.json();
+
+      if (items.length === 0) {
+        tableBody.innerHTML = '<tr><td colspan="7" class="px-8 py-10 text-center text-sm text-on-surface-variant">No inventory items yet.</td></tr>';
+        return;
+      }
+
+      tableBody.innerHTML = items.map((item, index) => `
+        <tr class="${index % 2 === 0 ? 'hover:bg-surface-container-low/50' : 'bg-surface-container-low/20 hover:bg-surface-container-low/50'} transition-colors">
+          <td class="px-8 py-5">
+            <div class="flex items-center gap-3">
+              ${item.photo_url ? `<img src="${item.photo_url}" class="w-10 h-10 rounded-lg object-cover" alt="${item.name}"/>` : `<div class="w-10 h-10 rounded-lg ${getContainerColorForType(item.type)} flex items-center justify-center">
+                <span class="material-symbols-outlined">${getIconForType(item.type)}</span>
+              </div>`}
+              <div>
+                <p class="font-bold text-on-surface">${item.name}</p>
+                <p class="text-xs text-on-surface-variant">INV-${item.id}</p>
+              </div>
+            </div>
+          </td>
+          <td class="px-6 py-5">
+            <span class="px-3 py-1 ${getCategoryBadgeColor(item.type)} text-[10px] font-black uppercase rounded-full">${item.type.split(' ')[0]}</span>
+          </td>
+          <td class="px-6 py-5">
+            <span class="flex items-center gap-1 text-sm font-semibold text-primary">
+              <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+              ${item.quality || 'Grade A'}
+            </span>
+          </td>
+          <td class="px-6 py-5 text-sm font-medium text-on-surface">${item.quantity} Units</td>
+          <td class="px-6 py-5 text-sm font-bold text-primary">${formatPrice(item.cost_price)}</td>
+          <td class="px-6 py-5 text-sm text-on-surface-variant">${item.supplier || 'Unknown'}</td>
+          <td class="px-8 py-5">
+            <button class="p-2 hover:bg-surface-container-high rounded-lg text-outline transition-colors">
+              <span class="material-symbols-outlined">more_vert</span>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    } catch (error) {
+      console.error('Error loading inventory:', error);
+      tableBody.innerHTML = '<tr><td colspan="7" class="px-8 py-10 text-center text-sm text-on-surface-variant">Failed to load inventory.</td></tr>';
+    }
+  }
+
+  loadInventory();
+</script>
+<script src="profile-popup.js"></script>
+</body></html>

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Activity Feed | Mayondo Wood</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#fbf9f6",
+                    "tertiary-fixed": "#d4e5ef",
+                    "on-primary": "#ffffff",
+                    "inverse-surface": "#30312f",
+                    "inverse-primary": "#e7bdb1",
+                    "on-secondary-fixed": "#2b160f",
+                    "on-error": "#ffffff",
+                    "tertiary": "#23333a",
+                    "surface-container": "#efeeeb",
+                    "surface-bright": "#fbf9f6",
+                    "on-tertiary-container": "#a7b8c1",
+                    "surface-variant": "#e4e2df",
+                    "secondary-fixed-dim": "#e4beb2",
+                    "outline-variant": "#d4c3be",
+                    "secondary": "#75584d",
+                    "primary-fixed": "#ffdbd0",
+                    "primary": "#442a22",
+                    "inverse-on-surface": "#f2f0ed",
+                    "error-container": "#ffdad6",
+                    "tertiary-container": "#394951",
+                    "surface-container-high": "#eae8e5",
+                    "on-secondary-fixed-variant": "#5b4137",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#2c160e",
+                    "on-tertiary": "#ffffff",
+                    "background": "#fbf9f6",
+                    "secondary-fixed": "#ffdbce",
+                    "surface-container-highest": "#e4e2df",
+                    "on-tertiary-fixed-variant": "#394951",
+                    "on-tertiary-fixed": "#0d1e25",
+                    "surface-container-low": "#f5f3f0",
+                    "on-error-container": "#93000a",
+                    "on-surface": "#1b1c1a",
+                    "primary-container": "#5d4037",
+                    "on-primary-container": "#d4ada1",
+                    "surface-dim": "#dbdad7",
+                    "on-primary-fixed-variant": "#5d4037",
+                    "primary-fixed-dim": "#e7bdb1",
+                    "surface-tint": "#77574d",
+                    "on-background": "#1b1c1a",
+                    "tertiary-fixed-dim": "#b8c9d3",
+                    "on-secondary-container": "#795c51",
+                    "outline": "#827470",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-container": "#fed7ca",
+                    "on-surface-variant": "#504441",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fbf9f6;
+        }
+        h1, h2, h3, .brand-font {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+</head>
+<body class="flex min-h-screen">
+<!-- SideNavBar Component -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-[#f5f3f0] dark:bg-[#1b1c1a] flex flex-col p-6 z-50">
+<div class="mb-10">
+<h1 class="font-manrope font-extrabold text-[#442a22] text-2xl">MWF Admin</h1>
+<p class="text-xs text-[#504441] opacity-70">The Modern Craftsman</p>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 text-[#504441] hover:translate-x-1 transition-transform duration-300 rounded-lg" href="dashboard.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-inter text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#504441] hover:translate-x-1 transition-transform duration-300 rounded-lg" href="inventorylist.html">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-inter text-sm font-medium">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#504441] hover:translate-x-1 transition-transform duration-300 rounded-lg" href="sales.html">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-inter text-sm font-medium">Sales</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#504441] hover:translate-x-1 transition-transform duration-300 rounded-lg" href="reportsandanalystics.html">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-inter text-sm font-medium">Reports</span>
+</a>
+</nav>
+<div class="mt-auto space-y-2">
+<button class="w-full bg-gradient-to-br from-[#442a22] to-[#5d4037] text-white py-3 rounded-lg shadow-lg shadow-[#442a22]/20 font-inter text-sm font-bold flex items-center justify-center gap-2 active:scale-95 transition-transform mb-6">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                New Order
+            </button>
+<a class="flex items-center gap-3 px-4 py-2 text-[#504441] hover:translate-x-1 transition-transform duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-inter text-sm font-medium">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-[#504441] hover:translate-x-1 transition-transform duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-inter text-sm font-medium">Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-64 min-h-screen bg-surface">
+<!-- TopAppBar Component -->
+<header class="sticky top-0 w-full z-40 bg-[#fbf9f6]/80 backdrop-blur-md px-8 py-4 flex justify-between items-center shadow-xl shadow-[#442a22]/5">
+<div class="flex items-center gap-6">
+<h2 class="text-xl font-bold text-[#442a22] font-manrope tracking-tight">Activity Feed</h2>
+<div class="bg-surface-dim px-4 py-2 rounded-lg flex items-center gap-3 w-96">
+<span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm font-body w-full text-on-surface" placeholder="Search activity history..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<a href="notificationandactivity.html" class="p-2 rounded-full hover:bg-[#e4e2df] transition-colors relative inline-flex">
+<span class="material-symbols-outlined text-[#442a22]" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</a>
+<a href="systemsettings.html" class="p-2 rounded-full hover:bg-[#e4e2df] transition-colors inline-flex">
+<span class="material-symbols-outlined text-[#442a22]" data-icon="settings">settings</span>
+</a>
+<div data-profile-open class="h-10 w-10 rounded-full overflow-hidden border-2 border-primary/10 cursor-pointer">
+<img data-profile-picture alt="Manager Profile" data-alt="portrait of a professional woodworking manager in a bright modern workshop office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNk_3oR_EYXaSIk_zd6EBffE4iJcWJVrWM_qbI15JSzCsqvqKXXo7z7k-wWSdFQc_oh9X081mtyN6egizUePA09ElzgZLl6Ea1ISmW-Bx04DFbMrIlnf0x2ev29IX7qB8tW7oNVgPYf_v8B4gw3kM2rB1bMW4yQiXhNSU9NRoaCTiZ0UBpRhnxiSrkcpN7I8ZSpjs24doCXjefy7ruM3f3lVycG531BIqCU0tE7b8NJPMDBMUyq65rjzUUba1g7NwiZkzGgEncd-A"/>
+</div>
+</div>
+</header>
+<div class="p-8 max-w-7xl mx-auto">
+<!-- Quick Stats Section -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+<div class="bg-gradient-to-br from-[#442a22] to-[#5d4037] p-6 rounded-xl shadow-lg shadow-[#442a22]/10 flex flex-col justify-between">
+<span class="text-on-primary-container text-xs font-label uppercase tracking-widest">Active Alerts</span>
+<div class="mt-4 flex items-end justify-between">
+<span class="text-white text-4xl font-headline font-bold">12</span>
+<span class="material-symbols-outlined text-secondary-fixed text-3xl" data-icon="warning">warning</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/10">
+<span class="text-on-surface-variant text-xs font-label uppercase tracking-widest">Sales Today</span>
+<div class="mt-4 flex items-end justify-between">
+<span class="text-on-surface text-4xl font-headline font-bold">24</span>
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="trending_up">trending_up</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/10">
+<span class="text-on-surface-variant text-xs font-label uppercase tracking-widest">Inbound Logs</span>
+<div class="mt-4 flex items-end justify-between">
+<span class="text-on-surface text-4xl font-headline font-bold">8</span>
+<span class="material-symbols-outlined text-tertiary text-3xl" data-icon="inventory">inventory</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/10">
+<span class="text-on-surface-variant text-xs font-label uppercase tracking-widest">Reports Ready</span>
+<div class="mt-4 flex items-end justify-between">
+<span class="text-on-surface text-4xl font-headline font-bold">3</span>
+<span class="material-symbols-outlined text-outline text-3xl" data-icon="description">description</span>
+</div>
+</div>
+</div>
+<!-- Main Feed Layout -->
+<div class="flex flex-col lg:flex-row gap-8">
+<!-- Left: Detailed Activity Feed -->
+<div class="flex-1 space-y-4">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-on-surface text-lg font-bold font-headline">Recent Events</h3>
+<div class="flex gap-2">
+<button class="bg-secondary-container text-on-secondary-container px-4 py-1.5 rounded-full text-xs font-medium">All Activities</button>
+<button class="bg-surface-container hover:bg-surface-variant px-4 py-1.5 rounded-full text-xs font-medium transition-colors">Critical Only</button>
+</div>
+</div>
+<!-- Notification Item: Stock Alert -->
+<div class="bg-surface-container-lowest p-6 rounded-xl flex gap-6 items-start hover:shadow-md transition-shadow group">
+<div class="h-12 w-12 rounded-lg bg-error-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-error" data-icon="inventory_2">inventory_2</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="text-on-surface font-semibold font-body">Teak Planks low</h4>
+<span class="text-on-surface-variant text-[11px] font-label">12 MINUTES AGO</span>
+</div>
+<p class="text-on-surface-variant text-sm mt-1 leading-relaxed">Inventory level for Grade A Teak Planks (2x4x10) has fallen below the safety threshold of 50 units. Currently: 14 units.</p>
+<div class="mt-4 flex gap-3">
+<button class="bg-primary text-white px-4 py-1.5 rounded text-xs font-medium active:scale-95 transition-transform">Restock Now</button>
+<button class="text-on-surface-variant px-4 py-1.5 rounded text-xs font-medium hover:bg-surface-variant transition-colors">Dismiss</button>
+</div>
+</div>
+</div>
+<!-- Notification Item: Sales Confirmation -->
+<div class="bg-surface-container-lowest p-6 rounded-xl flex gap-6 items-start hover:shadow-md transition-shadow">
+<div class="h-12 w-12 rounded-lg bg-tertiary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-tertiary" data-icon="payments">payments</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="text-on-surface font-semibold font-body">New Sales Confirmation: Order #MW-9821</h4>
+<span class="text-on-surface-variant text-[11px] font-label">2 HOURS AGO</span>
+</div>
+<p class="text-on-surface-variant text-sm mt-1 leading-relaxed">Custom Mahogany Dining Table set sold to Regency Interiors Ltd. Transaction amount: $4,200.00 processed via Bank Transfer.</p>
+</div>
+</div>
+<!-- Notification Item: Inventory Arrival -->
+<div class="bg-surface-container-low p-6 rounded-xl flex gap-6 items-start opacity-80">
+<div class="h-12 w-12 rounded-lg bg-surface-container-highest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="conveyor_belt">conveyor_belt</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="text-on-surface font-semibold font-body">Inventory Arrival: Oak Hardwood</h4>
+<span class="text-on-surface-variant text-[11px] font-label">5 HOURS AGO</span>
+</div>
+<p class="text-on-surface-variant text-sm mt-1 leading-relaxed">Incoming shipment of 500 board feet of Kiln-dried Red Oak successfully logged and stored in Warehouse Section B-4.</p>
+</div>
+</div>
+<!-- Notification Item: Report Generation -->
+<div class="bg-surface-container-lowest p-6 rounded-xl flex gap-6 items-start hover:shadow-md transition-shadow">
+<div class="h-12 w-12 rounded-lg bg-secondary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-secondary-fixed-variant" data-icon="analytics">analytics</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="text-on-surface font-semibold font-body">Monthly Timber Yield Report</h4>
+<span class="text-on-surface-variant text-[11px] font-label">YESTERDAY</span>
+</div>
+<p class="text-on-surface-variant text-sm mt-1 leading-relaxed">Your requested report for Q3 Timber Utilization is ready for review. Access the PDF via the Reports module.</p>
+<button class="mt-4 flex items-center gap-2 text-primary font-bold text-xs hover:underline decoration-2 underline-offset-4">
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+                                Download PDF
+                            </button>
+</div>
+</div>
+<!-- Notification Item: System Update -->
+<div class="bg-surface-container-lowest p-6 rounded-xl flex gap-6 items-start hover:shadow-md transition-shadow">
+<div class="h-12 w-12 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="settings">settings</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="text-on-surface font-semibold font-body">System Maintenance Completed</h4>
+<span class="text-on-surface-variant text-[11px] font-label">SEP 12, 10:00 PM</span>
+</div>
+<p class="text-on-surface-variant text-sm mt-1 leading-relaxed">Inventory database synchronization successfully completed. All local and cloud stocks are now aligned.</p>
+</div>
+</div>
+</div>
+<!-- Right: Categorized Summary Bento -->
+<div class="w-full lg:w-80 space-y-6">
+<div class="bg-surface-container-low p-6 rounded-xl">
+<h3 class="text-on-surface-variant text-sm font-bold font-headline mb-6 border-b border-outline-variant/30 pb-2">Filter by Category</h3>
+<div class="space-y-4">
+<div class="flex items-center justify-between group cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<span class="text-sm font-medium text-on-surface group-hover:text-primary transition-colors">Stock Alerts</span>
+</div>
+<span class="text-xs bg-error-container text-on-error-container px-2 py-0.5 rounded-full">4</span>
+</div>
+<div class="flex items-center justify-between group cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+<span class="text-sm font-medium text-on-surface group-hover:text-primary transition-colors">Sales Actions</span>
+</div>
+<span class="text-xs bg-tertiary-fixed text-on-tertiary-fixed px-2 py-0.5 rounded-full">18</span>
+</div>
+<div class="flex items-center justify-between group cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-outline"></div>
+<span class="text-sm font-medium text-on-surface group-hover:text-primary transition-colors">System Logs</span>
+</div>
+<span class="text-xs bg-surface-container-highest text-on-surface-variant px-2 py-0.5 rounded-full">2</span>
+</div>
+</div>
+</div>
+<div class="bg-primary text-white p-6 rounded-xl overflow-hidden relative">
+<div class="relative z-10">
+<h3 class="font-headline font-bold text-lg mb-2">Inventory Trends</h3>
+<p class="text-on-primary-container text-xs leading-relaxed opacity-90">Stock turnover has increased by 14% this month. Consider increasing Walnut procurement.</p>
+<button class="mt-4 text-xs font-bold py-2 px-4 bg-white/10 rounded-lg hover:bg-white/20 transition-colors">View Deep Dive</button>
+</div>
+<!-- Abstract wood grain pattern representation using CSS gradients -->
+<div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: repeating-linear-gradient(45deg, #000 0, #000 1px, transparent 0, transparent 50%); background-size: 10px 10px;">
+</div>
+</div>
+<div class="p-6 rounded-xl bg-surface-container-highest">
+<div class="flex items-center gap-4 mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="calendar_month">calendar_month</span>
+<span class="text-on-surface font-bold text-sm">Scheduled Reports</span>
+</div>
+<ul class="space-y-3">
+<li class="text-xs text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle">check_circle</span>
+                                Weekly Sales - Fri, 5PM
+                            </li>
+<li class="text-xs text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px]" data-icon="pending">pending</span>
+                                Stock Valuation - Mon, 8AM
+                            </li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action for Mobile / Focused Context -->
+<button class="fixed bottom-8 right-8 h-14 w-14 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center active:scale-90 transition-transform md:hidden">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+<script src="profile-popup.js"></script>
+</body></html>

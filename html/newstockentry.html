@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>New Stock Entry - Mayondo Wood</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline-variant": "#d4c3be",
+                      "error": "#ba1a1a",
+                      "outline": "#827470",
+                      "on-secondary-fixed-variant": "#5b4137",
+                      "surface-container-highest": "#e4e2df",
+                      "secondary-fixed-dim": "#e4beb2",
+                      "surface-tint": "#77574d",
+                      "on-surface-variant": "#504441",
+                      "secondary-fixed": "#ffdbce",
+                      "primary-fixed-dim": "#e7bdb1",
+                      "tertiary-container": "#394951",
+                      "surface-container-high": "#eae8e5",
+                      "surface-bright": "#fbf9f6",
+                      "on-tertiary-container": "#a7b8c1",
+                      "background": "#fbf9f6",
+                      "tertiary-fixed": "#d4e5ef",
+                      "surface": "#fbf9f6",
+                      "surface-container": "#efeeeb",
+                      "on-tertiary": "#ffffff",
+                      "on-tertiary-fixed-variant": "#394951",
+                      "on-surface": "#1b1c1a",
+                      "tertiary-fixed-dim": "#b8c9d3",
+                      "inverse-surface": "#30312f",
+                      "inverse-on-surface": "#f2f0ed",
+                      "on-secondary": "#ffffff",
+                      "on-primary-fixed-variant": "#5d4037",
+                      "primary-container": "#5d4037",
+                      "secondary-container": "#fed7ca",
+                      "primary-fixed": "#ffdbd0",
+                      "inverse-primary": "#e7bdb1",
+                      "tertiary": "#23333a",
+                      "surface-container-low": "#f5f3f0",
+                      "secondary": "#75584d",
+                      "primary": "#442a22",
+                      "on-tertiary-fixed": "#0d1e25",
+                      "on-secondary-fixed": "#2b160f",
+                      "on-primary-fixed": "#2c160e",
+                      "on-error-container": "#93000a",
+                      "on-primary-container": "#d4ada1",
+                      "surface-variant": "#e4e2df",
+                      "on-secondary-container": "#795c51",
+                      "error-container": "#ffdad6",
+                      "surface-dim": "#dbdad7",
+                      "on-error": "#ffffff",
+                      "on-background": "#1b1c1a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "fontFamily": {
+                      "headline": ["Manrope"],
+                      "body": ["Inter"],
+                      "label": ["Inter"]
+              }
+            },
+          }
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen">
+<!-- SideNavBar Shell -->
+<aside class="bg-[#f5f3f0] dark:bg-[#dbdad7]/5 h-screen w-72 left-0 top-0 fixed flex flex-col py-8 px-4 border-r-0 z-50">
+<div class="mb-10 px-4">
+<h2 class="text-[#442a22] font-headline font-black text-2xl tracking-tight">MWF</h2>
+<p class="text-on-surface-variant text-xs font-medium uppercase tracking-widest mt-1">The Modern Craftsman</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 text-[#504441] dark:text-[#e4e2df] px-4 py-3 hover:bg-[#e4e2df] dark:hover:bg-[#dbdad7]/20 rounded-lg transition-all" href="dashboard.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-inter font-medium text-sm tracking-wide">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 text-[#504441] dark:text-[#e4e2df] px-4 py-3 hover:bg-[#e4e2df] dark:hover:bg-[#dbdad7]/20 rounded-lg transition-all" href="inventorylist.html">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-inter font-medium text-sm tracking-wide">Inventory</span>
+</a>
+<!-- Active Tab: New Stock Entry -->
+<a class="flex items-center gap-3 bg-[#442a22] text-white rounded-lg px-4 py-3 shadow-lg active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="add_box">add_box</span>
+<span class="font-inter font-medium text-sm tracking-wide">New Stock Entry</span>
+</a>
+<a class="flex items-center gap-3 text-[#504441] dark:text-[#e4e2df] px-4 py-3 hover:bg-[#e4e2df] dark:hover:bg-[#dbdad7]/20 rounded-lg transition-all" href="sales.html">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-inter font-medium text-sm tracking-wide">Sales</span>
+</a>
+<a class="flex items-center gap-3 text-[#504441] dark:text-[#e4e2df] px-4 py-3 hover:bg-[#e4e2df] dark:hover:bg-[#dbdad7]/20 rounded-lg transition-all" href="reportsandanalystics.html">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-inter font-medium text-sm tracking-wide">Reports</span>
+</a>
+</nav>
+<div class="mt-auto pt-8 border-t border-outline-variant/20 space-y-1">
+<a class="flex items-center gap-3 text-[#504441] dark:text-[#e4e2df] px-4 py-3 hover:bg-[#e4e2df] dark:hover:bg-[#dbdad7]/20 rounded-lg transition-all" href="systemsettings.html">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-inter font-medium text-sm tracking-wide">Settings</span>
+</a>
+<a class="flex items-center gap-3 text-[#504441] dark:text-[#e4e2df] px-4 py-3 hover:bg-[#e4e2df] dark:hover:bg-[#dbdad7]/20 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-inter font-medium text-sm tracking-wide">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-72 min-h-screen bg-surface flex flex-col">
+<!-- TopAppBar Navigation -->
+<header class="bg-[#fbf9f6]/80 backdrop-blur-md flex justify-between items-center w-full px-12 h-20 z-40 sticky top-0">
+<div class="flex items-center gap-4">
+<h1 class="font-headline font-bold text-2xl text-primary tracking-tight">New Stock Entry</h1>
+</div>
+<div class="flex items-center gap-6">
+<a href="notificationandactivity.html" class="relative group inline-flex">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors" data-icon="notifications">notifications</span>
+<span class="absolute -top-1 -right-1 bg-error w-2 h-2 rounded-full"></span>
+</a>
+<div class="flex items-center gap-3 pl-6 border-l border-outline-variant/30">
+<div class="text-right">
+<p class="text-sm font-bold text-on-surface">Artisan Admin</p>
+<p class="text-xs text-on-surface-variant">Master Craftsman</p>
+</div>
+<img alt="User Profile" class="w-10 h-10 rounded-xl object-cover" data-alt="professional portrait of a middle-aged male woodworker with a short beard and confident expression in a sunlit workshop" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBgiZT6_uPUaZg3q-wx7c_dsgekYfmkOW6ieuRyGBsKTaOSH939zHmWAGDLZB2uWYWOd9MaV6Dk2nIidLLsdQ4uKnyoh2HoHiD9i5Gnz9JeI9lLZ5umIhn2fdLG3z6Tiil22QT977RB8zvInW9DAOCXoVjzalKxAuE4uXh7tHKVg2CBj6_1UBM69u5u-bncoyCeDTM8kNguEOKFVt_DoToFlSAx7Xa2TzleHTUITq2a626hqAUNqoqK9xa1jypcNA7WJm5vPkZ_ac"/>
+</div>
+</div>
+</header>
+<!-- Form Content -->
+<div class="flex-1 px-12 py-10 max-w-6xl mx-auto w-full">
+<!-- Hero Aesthetic Section -->
+<div class="mb-12 rounded-xl overflow-hidden h-48 relative shadow-2xl flex items-end p-8" data-alt="close-up of raw timber planks stacked in a workshop with soft natural light highlighting the organic wood grain and texture" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCBeFd9WBvQvEI_N0aB-mntJBAMBq5D3EeBftz8iE4uFY4PHIGJ5f5LvNp7yhUzzcfRMI-XU6A_FzSGMOTIpHCGTVz_b35OvOX3kdpVr2nWe_JHtDSNji6LhoeCx6NOZMIRD20XWQr56tigRq4yJVTsgn3GzNxSUpU4z_moiVkayURUfv2aQXm2RVcxNOQpu9VEzqDdepvPAdcTbJCAuVvPeyCnOFsBlHQi2Zz60tzz1Sexa9907A_DhfE62RfBNfABPYH97QsEF1Q'); background-size: cover; background-position: center;">
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent"></div>
+<div class="relative z-10">
+<p class="text-secondary-fixed text-sm font-bold uppercase tracking-widest mb-1">Stock Acquisition</p>
+<h2 class="text-white text-3xl font-headline font-extrabold">Inventory Manifest Entry</h2>
+</div>
+</div>
+<!-- Multi-Section Bento Form -->
+<form id="stock-entry-form" class="grid grid-cols-12 gap-8 pb-24">
+<!-- Primary Details Section -->
+<div class="col-span-12 lg:col-span-8 space-y-8">
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-[0_32px_64px_rgba(68,42,34,0.06)]">
+<h3 class="text-lg font-headline font-bold text-primary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-xl" data-icon="description">description</span>
+                            Basic Product Information
+                        </h3>
+<div class="grid grid-cols-2 gap-6">
+<div class="col-span-2 md:col-span-1">
+<label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">Product Name</label>
+<input id="stock-name" class="w-full bg-surface-container-highest border-none focus:ring-0 border-b-2 border-transparent focus:border-primary rounded-md py-3 px-4 text-on-surface transition-all" placeholder="e.g. African Walnut Slab" type="text"/>
+</div>
+<div class="col-span-2 md:col-span-1">
+<label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">Supplier Name</label>
+<input id="stock-supplier" class="w-full bg-surface-container-highest border-none focus:ring-0 border-b-2 border-transparent focus:border-primary rounded-md py-3 px-4 text-on-surface transition-all" placeholder="Select or enter supplier" type="text"/>
+</div>
+<div class="col-span-2 md:col-span-1">
+<label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">Product Type</label>
+<select id="stock-type" class="w-full bg-surface-container-highest border-none focus:ring-0 border-b-2 border-transparent focus:border-primary rounded-md py-3 px-4 text-on-surface transition-all appearance-none">
+<option>Select Category</option>
+<option>Hardwood Lumbar</option>
+<option>Softwood Lumbar</option>
+<option>Finished Furniture</option>
+<option>Veneer Sheets</option>
+</select>
+</div>
+<div class="col-span-2 md:col-span-1">
+<label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">Quality Grading</label>
+<div class="flex gap-2">
+<label class="flex-1">
+<input class="hidden peer" name="grade" type="radio" value="Grade AAA"/>
+<div class="text-center py-3 border border-outline-variant/30 rounded-md peer-checked:bg-primary-container peer-checked:text-on-primary-container peer-checked:border-primary cursor-pointer transition-all text-sm font-medium">Grade AAA</div>
+</label>
+<label class="flex-1">
+<input class="hidden peer" name="grade" type="radio" value="Grade B"/>
+<div class="text-center py-3 border border-outline-variant/30 rounded-md peer-checked:bg-primary-container peer-checked:text-on-primary-container peer-checked:border-primary cursor-pointer transition-all text-sm font-medium">Grade B</div>
+</label>
+<label class="flex-1">
+<input class="hidden peer" name="grade" type="radio" value="Utility"/>
+<div class="text-center py-3 border border-outline-variant/30 rounded-md peer-checked:bg-primary-container peer-checked:text-on-primary-container peer-checked:border-primary cursor-pointer transition-all text-sm font-medium">Utility</div>
+</label>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-[0_32px_64px_rgba(68,42,34,0.06)]">
+<h3 class="text-lg font-headline font-bold text-primary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-xl" data-icon="straighten">straighten</span>
+                            Measurements &amp; Technical Details
+                        </h3>
+<textarea id="stock-specs" class="w-full bg-surface-container-highest border-none focus:ring-0 border-b-2 border-transparent focus:border-primary rounded-md py-3 px-4 text-on-surface transition-all resize-none" placeholder="Enter specific dimensions (L x W x T), moisture content, and unique grain characteristics..." rows="6"></textarea>
+</div>
+</div>
+<!-- Secondary/Pricing Side Panel -->
+<div class="col-span-12 lg:col-span-4 space-y-8">
+<div class="bg-surface-container-low p-8 rounded-xl">
+<h3 class="text-lg font-headline font-bold text-primary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-xl" data-icon="monetization_on">monetization_on</span>
+                            Stock Valuation
+                        </h3>
+<div class="space-y-6">
+<div>
+<label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">Cost Price (USD)</label>
+<div class="relative">
+<span class="absolute left-4 top-3 text-on-surface-variant font-medium">$</span>
+<input id="stock-price" class="w-full bg-surface-container-highest border-none focus:ring-0 border-b-2 border-transparent focus:border-primary rounded-md py-3 pl-8 pr-4 text-on-surface transition-all font-mono" placeholder="0.00" type="number"/>
+</div>
+</div>
+<div>
+<label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">Initial Quantity</label>
+<div class="flex items-center gap-4">
+<input id="stock-quantity" class="w-full bg-surface-container-highest border-none focus:ring-0 border-b-2 border-transparent focus:border-primary rounded-md py-3 px-4 text-on-surface transition-all font-mono" type="number" value="1"/>
+<span class="text-sm font-medium text-on-surface-variant">Units</span>
+</div>
+</div>
+<div class="pt-6 border-t border-outline-variant/30">
+<div class="flex justify-between items-center mb-2">
+<span class="text-sm text-on-surface-variant">Estimated Total Value</span>
+<span class="text-sm font-bold text-primary">$0.00</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-sm text-on-surface-variant">Handling Fee</span>
+<span class="text-sm font-bold text-primary">$45.00</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Visual Reference Placeholder -->
+<div class="relative group">
+<div id="photo-upload-box" class="bg-surface-container-highest p-6 rounded-xl border-2 border-dashed border-outline-variant/50 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-surface-dim transition-colors">
+<span class="material-symbols-outlined text-4xl text-outline mb-3 group-hover:scale-110 transition-transform">add_a_photo</span>
+<p class="text-sm font-bold text-on-surface-variant">Upload Timber Photo</p>
+<p class="text-xs text-outline mt-1 italic">Optional visual reference for grain matching</p>
+</div>
+<input id="stock-photo" class="absolute inset-0 opacity-0 cursor-pointer" type="file" accept="image/*"/>
+<img id="photo-preview" class="hidden absolute inset-0 w-full h-full object-cover rounded-xl" alt="Stock photo preview"/>
+</div>
+</div>
+<!-- Sticky Form Actions Bar -->
+<footer class="fixed bottom-0 right-0 left-72 bg-surface-container-lowest/90 backdrop-blur-lg px-12 py-6 border-t border-outline-variant/10 flex justify-end gap-4 z-50">
+<button class="px-8 py-3 rounded-xl text-primary font-bold hover:bg-surface-container-low transition-colors active:scale-95 duration-200" type="button" onclick="window.history.back()">
+                Cancel
+            </button>
+<button class="px-10 py-3 bg-primary text-white rounded-xl font-bold shadow-[0_12px_24px_rgba(68,42,34,0.2)] hover:bg-primary-container hover:text-on-primary-container transition-all active:scale-95 duration-200 flex items-center gap-2" type="submit">
+<span class="material-symbols-outlined text-lg" data-icon="check_circle">check_circle</span>
+                Complete Entry
+            </button>
+</footer>
+</form>
+</div>
+</main>
+<script>
+  const form = document.getElementById('stock-entry-form');
+  const nameInput = document.getElementById('stock-name');
+  const supplierInput = document.getElementById('stock-supplier');
+  const typeInput = document.getElementById('stock-type');
+  const priceInput = document.getElementById('stock-price');
+  const quantityInput = document.getElementById('stock-quantity');
+  const specsInput = document.getElementById('stock-specs');
+  const photoInput = document.getElementById('stock-photo');
+  const photoPreview = document.getElementById('photo-preview');
+  const photoUploadBox = document.getElementById('photo-upload-box');
+  let photoDataUrl = null;
+
+  function getSelectedGrade() {
+    const selected = document.querySelector('input[name="grade"]:checked');
+    return selected?.value || 'Grade AAA';
+  }
+
+  // Handle photo selection
+  photoInput.addEventListener('change', (event) => {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      photoDataUrl = reader.result;
+      photoPreview.src = photoDataUrl;
+      photoPreview.classList.remove('hidden');
+      photoUploadBox.classList.add('hidden');
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // Allow click on upload box or preview to trigger the file picker
+  photoUploadBox.addEventListener('click', () => {
+    photoInput.click();
+  });
+  photoPreview.addEventListener('click', () => {
+    photoInput.click();
+  });
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const name = nameInput.value.trim();
+    const type = typeInput.value;
+    const quality = getSelectedGrade();
+    const quantity = quantityInput.value.trim();
+    const costPrice = priceInput.value.trim();
+    const supplier = supplierInput.value.trim();
+
+    if (!name || !type || !quantity) {
+      window.alert('Product name, type, and quantity are required.');
+      return;
+    }
+
+    try {
+      const response = await fetch('/api/inventory', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          type,
+          quality,
+          quantity,
+          costPrice: costPrice || null,
+          supplier: supplier || null,
+          photoUrl: photoDataUrl || null
+        })
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || 'Unable to save stock.');
+      }
+
+      window.alert('Stock entry saved. Redirecting to inventory list.');
+      window.location.href = 'inventorylist.html';
+    } catch (error) {
+      console.error(error);
+      window.alert(error.message);
+    }
+  });
+</script>
+<script src="profile-popup.js"></script>
+</body></html>
